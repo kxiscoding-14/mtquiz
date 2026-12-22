@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>大学生心理健康知识刷题</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+    background: #eef1f6;
+    color: #1c1f26;
+    display: flex;
+    justify-content: center;
+  }
+  .app {
+    width: 100%;
+    max-width: 500px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #eef1f6;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #ffffff;
+    padding: 12px 16px 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .06);
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    color: #6b7280;
+    font-weight: 500;
+  }
+  .right-group { display: flex; align-items: center; gap: 8px; }
+  .score { color: #2bb673; font-weight: 700; }
+  .reset {
+    border: none;
+    background: #eef1f6;
+    color: #6b7280;
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .reset:active { transform: scale(.96); }
+  .progressbar {
+    height: 6px;
+    background: #e6e9ef;
+    border-radius: 3px;
+    margin-top: 9px;
+    overflow: hidden;
+  }
+  .progressbar > div {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #5b8def, #7aa5ff);
+    border-radius: 3px;
+    transition: width .28s ease;
+  }
+  main { flex: 1; padding: 14px 12px 96px; }
+  .card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 18px 16px 20px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .06);
+  }
+  .qtext {
+    font-size: 17px;
+    line-height: 1.65;
+    font-weight: 600;
+    color: #1c1f26;
+    word-break: break-word;
+  }
+  .options {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .opt {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    width: 100%;
+    text-align: left;
+    padding: 13px 14px;
+    border-radius: 12px;
+    border: 1.5px solid #e4e8ef;
+    background: #fbfcfe;
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: #2b303b;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background .16s, border-color .16s, transform .1s;
+  }
+  .opt:active { transform: scale(.985); }
+  .opt .letter {
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #e8edf8;
+    color: #4a6fa5;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+    transition: background .16s, color .16s;
+  }
+  .opt.correct {
+    border-color: #2bb673;
+    background: #eafaf1;
+    color: #147a4c;
+  }
+  .opt.correct .letter { background: #2bb673; color: #fff; }
+  .opt.wrong {
+    border-color: #e5484d;
+    background: #fdeeee;
+    color: #b93a3f;
+  }
+  .opt.wrong .letter { background: #e5484d; color: #fff; }
+  .opt.dim { opacity: .5; }
+  .opt:disabled { cursor: default; }
+  .feedback {
+    display: none;
+    margin-top: 14px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 14.5px;
+    line-height: 1.55;
+    animation: fadeIn .22s ease;
+  }
+  .feedback.ok { display: block; background: #eafaf1; color: #147a4c; font-weight: 600; }
+  .feedback.no { display: block; background: #fdeeee; color: #b93a3f; font-weight: 600; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .bottom {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 500px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    display: flex;
+    gap: 10px;
+    background: rgba(255, 255, 255, .95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid #e6e9ef;
+  }
+  button.nav {
+    flex: 1;
+    padding: 13px;
+    border-radius: 12px;
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: inherit;
+    background: #eef1f6;
+    color: #3a4252;
+    cursor: pointer;
+    transition: opacity .15s, transform .1s;
+  }
+  button.nav:active { transform: scale(.97); }
+  button.nav:disabled { opacity: .38; cursor: default; }
+  button.nav.primary {
+    background: linear-gradient(135deg, #5b8def, #4a7dff);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(74, 125, 255, .3);
+  }
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 20, 30, .45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    z-index: 50;
+  }
+  .overlay.hidden { display: none; }
+  .result-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 26px 22px 22px;
+    width: 100%;
+    max-width: 340px;
+    text-align: center;
+    animation: pop .26s cubic-bezier(.2, .9, .3, 1.2);
+  }
+  @keyframes pop {
+    from { transform: scale(.9); opacity: 0; }
+    to   { transform: scale(1);  opacity: 1; }
+  }
+  .r-emoji { font-size: 40px; line-height: 1; }
+  .r-title { margin-top: 8px; font-size: 16px; color: #6b7280; }
+  .r-score { margin-top: 10px; font-size: 44px; font-weight: 800; color: #4a7dff; line-height: 1.1; }
+  .r-total { font-size: 20px; color: #98a1b0; font-weight: 600; margin-left: 4px; }
+  .r-rate { margin-top: 6px; font-size: 14px; color: #6b7280; }
+  .r-btns { margin-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+  .r-btns button { flex: none; width: 100%; }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header class="topbar">
+    <div class="row">
+      <span id="progress">第 1 / 81 题</span>
+      <span class="right-group">
+        <span class="score" id="score">✓ 0</span>
+        <button class="reset" id="resetBtn">重来</button>
+      </span>
+    </div>
+    <div class="progressbar"><div id="barFill"></div></div>
+  </header>
+
+  <main>
+    <div class="card">
+      <div class="qtext" id="qtext"></div>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback"></div>
+    </div>
+  </main>
+
+  <footer class="bottom">
+    <button class="nav" id="prevBtn">上一题</button>
+    <button class="nav primary" id="nextBtn">下一题</button>
+  </footer>
+</div>
+
+<div class="overlay hidden" id="resultOverlay">
+  <div class="result-card">
+    <div class="r-emoji" id="rEmoji">🎉</div>
+    <div class="r-title">本轮完成</div>
+    <div class="r-score"><span id="rCorrect">0</span><span class="r-total" id="rTotal">/ 81</span></div>
+    <div class="r-rate" id="rRate">正确率 0%</div>
+    <div class="r-btns">
+      <button class="nav primary" id="rWrongBtn">只做错题</button>
+      <button class="nav" id="rRestartBtn">重新开始</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= 题库（共81题） ================= */
+const QUESTIONS = [
+{q:"“感受到一种发至心灵深处的颤栗、欣快、满足、超然的情绪体验，并由此获得的人性解放，心灵自由，照亮了他们的一生”，这种兴奋与欢愉的感觉，心理学上被称为（）。",o:["绝妙感受","高峰体验","高峰感受","至高体验"],a:1},
+{q:"（）是一种强烈的、短暂的、具有爆发性的情绪状态，常常伴有难以克制的冲动性行为。",o:["激情","暴怒","狂喜","恐惧"],a:0},
+{q:"埃里克森的自我理论中认为，在人的发展中，逐渐形成的自我，在个人及其（）的交互作用中，起着主导和整合的作用。",o:["亲人","他人","社会","周围环境"],a:3},
+{q:"（）类型的人表现为行为孤僻，多愁善感，动作迟缓，情绪体验深刻。",o:["多血质","胆汁质","粘液质","抑郁质"],a:3},
+{q:"“他们长大成人后，通常拒绝承认自己的依恋需要，认为恋爱的失败对生活影响不大，更专注于工作。在形容最重要的爱情关系时，他们谈论最多的是情绪上的起伏、嫉妒和对亲密关系的恐惧。”这段话描述的是（）类型依恋风格。",o:["安全型","控制型","矛盾-焦虑型","回避型"],a:3},
+{q:"生命的不可逆性说明生命是（）。",o:["生命是奇妙的","生命是独特的","生命是美好的","生命是珍贵的"],a:3},
+{q:"埃里克森的自我发展学说中青春期的主要冲突是（）。",o:["自我同一-角色混乱","主动感-内疚感","亲密感-孤独感","勤奋感-自卑感"],a:0},
+{q:"（）程度的考试焦虑，能使大学生取得最好的学习效率。",o:["较高","中等","较低","无"],a:1},
+{q:"美国著名心理学家麦克利兰于1973年提出了一个著名的理论是（）。",o:["能力素质模型","胜任素质模型","职业素质冰山模型","素质洋葱模型"],a:2},
+{q:"对患者个人的社会功能和家庭的影响也最为严重的精神类疾病是（）。",o:["焦虑症","强迫症","抑郁症","精神分裂症"],a:3},
+{q:"要发展好自我，首先需要对自我有一个（）。",o:["感悟","认识","观察","批判"],a:1},
+{q:"（）类型的人表现为行动缓慢、注意稳定不易转移、自制力强、不善随机应变。",o:["多血质","胆汁质","粘液质","抑郁质"],a:2},
+{q:"在埃里克森的自我发展理论中，自我同一性和角色混乱的冲突对应的是哪个时期？",o:["儿童期","中年期","青少年期","青春期"],a:3},
+{q:"过度的自我否定、自我怀疑和强烈的自卑心理的根本原因是（）。",o:["无法取得理想中的目标","无法面对客观的分析、评价自己","无法做到好的成绩","无法得到他人的肯定"],a:1},
+{q:"学习焦虑是学生感到来自现实的或预想的学习情境对自己的（）构成威胁而产生某种担忧的心理反应倾向。",o:["能力","成绩","表现","自尊心"],a:3},
+{q:"造成大学生心理问题的最重要因素为（）。",o:["生理因素","社会文化因素","家庭因素","学校因素"],a:2},
+{q:"心理危机在一定意义上是每个人成长过程中都会遇到问题，没有人能够幸免，对于成长中的大学生也不例外。这体现了心理危机的（）特征。",o:["普遍性","突发性","时代性","复杂性"],a:0},
+{q:"心理学家罗洛·梅认为人类的爱情包含着四个要素，下列哪个不属于爱的要素的是（）。",o:["认识","关心","尊重","喜欢"],a:3},
+{q:"大学生在性心理的发展阶段中，属于（）。",o:["异性磨合期","异性恋爱期","异性接近期","异性疏远期"],a:1},
+{q:"弗洛伊德认为人格包含本我、自我和（）。",o:["超我","类我","客我","主我"],a:0},
+{q:"著名教育家杜威认为，学习是（）改造和改组的过程。",o:["经验","记忆","感觉","思维"],a:0},
+{q:"（）是既主观体验的深化，又是外在情绪表现的基础，在情绪结构中起着承上启下作用。",o:["内省的情绪体验","情绪的生理变化","情绪的外在表现","情绪的转化系统"],a:1},
+{q:"（）情绪表现为担忧，如担忧自己能否在新的环境独自学习和生活，担忧别人对自己的看法，担忧专业选择与未来就业等问题。",o:["强迫","焦虑","抑郁","恐惧"],a:1},
+{q:"小明在失恋后，将自己的精力投入到学习中，渐渐忘却了失恋的痛苦，这是属于情绪调节策略中的（）。",o:["正确认识自我","转移调节法","换位思考法","自我激励法"],a:1},
+{q:"有的人开放自然，有的人顽固自守，有的人沉默寡言，有的人豪爽，有的人谨慎等，体现了人格的（）。",o:["独特性","可塑性","整体性","稳定性"],a:0},
+{q:"大学生的普遍年龄一般在18-25岁之间，从心理学的观点来看，正处于（）。",o:["青年晚期","青春期","青年中期","青年早期"],a:2},
+{q:"逻辑记忆力发展的最高峰是在（）。",o:["30-35岁","20-25岁","15-20岁","25-30岁"],a:1},
+{q:"大学生自我意识发展的规律是（）。",o:["矛盾-分化-统一","分化-统一-矛盾","分化-矛盾-统一","统一-分化-矛盾"],a:2},
+{q:"弗洛姆认为成熟的爱应具备五大特征，下列不属于这五大特征的是（）。",o:["了解","责任","给予","激情"],a:3},
+{q:"职业生涯发展研究领域权威人物舒伯将人生职业生涯发展划分为（）个阶段。",o:["三","六","四","五"],a:3},
+{q:"人本主义心理学认为人的本能是（）。",o:["成熟和发展","生长和成熟","成熟和改变","生长和发展"],a:3},
+{q:"下列不属于压力含义的是（）。",o:["外界刺激","身心紧张状态","情绪失控","紧张性反应"],a:1},
+{q:"如果双亲对儿童既有要求又给他们一定自由，使之有某种自主权，会使儿童形成民主的行为。这说明舒茨提出的（）的重要性。",o:["自尊需要","包容需要","情感需要","支配需要"],a:3},
+{q:"（）类型的人表现为活泼好动、反应敏捷、情绪发生快而多变。",o:["胆汁质","多血质","抑郁质","粘液质"],a:1},
+{q:"被他人的接受和关爱所引起的感受，如果情境被评价为安全的、高度确定的和需要低付出的，就会引起的感觉是（）。",o:["快乐","自豪","兴趣","满意"],a:3},
+{q:"“物以类聚，人以群分”这句话说的是人际关系中的（）。",o:["时空邻近性","群体差异性","态度相似性","需求互补性"],a:2},
+{q:"（）是一种轻微的、持久而平静的情绪状态，具有渲染性和弥漫性的特点。",o:["情感","心境","心态","情绪体验"],a:1},
+{q:"布伦南提出的成年人爱情依恋理论，认为早期依恋体验对成年人以何种方式维系亲密关系会产生重大影响。和婴儿一样，成年人的依恋风格也可分为三类，下列不属于依恋风格类型的是（）。",o:["安全型","控制型","回避型","矛盾-焦虑型"],a:1},
+{q:"入学、离开父母、退休等都有可能引发（）危机。",o:["境遇性危机","成长性危机","暂时性危机","存在性危机"],a:1},
+{q:"（）类型的人表现为精力旺盛、热情奔放、急躁、莽撞、易感情用事、自制力差。",o:["胆汁质","抑郁质","粘液质","多血质"],a:0},
+{q:"周恩来的“为中华之崛起而读书”属于哪种学习动机（）。",o:["外部动机","远景性学习动机","近景性学习动机","内部动机"],a:3},
+{q:"心情不好时，可以假想“我今天真高兴”、“我特别快乐”，这样过一段时间可能就会感到自己真的高兴和自信了，这是（）的效果。",o:["自我安慰","积极想象","自我鼓励","积极暗示"],a:3},
+{q:"根据弗洛伊德学说，心理发展的动力来自于（）。",o:["心理潜能","自我实现","性本能","学习"],a:2},
+{q:"（）是指与他人比较，发现自己在才能、名誉、地位或境遇等方面不如别人而产生的一种有羞愧、愤怒、怨恨等组成的复杂情绪状态。",o:["焦虑","嫉妒","恐惧","羞耻"],a:1},
+{q:"（）是指仅仅依据某人身上一种或几种突出特征来概括其它一些未曾了解的人格特征的心理倾向。",o:["特质印象","印象形成","晕轮效应","近因效应"],a:2},
+{q:"根据人际关系的三维理论，在人际互动过程中，人都有三种基本的需要，即包容需要、（）需要和情感需要。",o:["维系","支配","满足","占有"],a:1},
+{q:"林黛玉的气质类型属于（）。",o:["多血质","胆汁质","抑郁质","粘液质"],a:2},
+{q:"对什么事物都怀有认为必须或不会发生的信念，它通常与“必须”、“应该”这类字眼连在一起，这是犯了（）的错误。",o:["过分概括","灾难化","绝对化","以偏概全"],a:2},
+{q:"适应问题最容易出现在（）学生中。",o:["大一","大四","大二","大三"],a:0},
+{q:"心理学家莫斯汀提出的爱情阶段理论认为亲密关系的发展，依双方接触的次数多少依次可分为（）三阶段。",o:["刺激-角色-价值","角色-价值-刺激","刺激-价值-角色","角色-刺激-价值"],a:2},
+{q:"个体比较稳定的心理特征的总和被称为（）。",o:["意志","性格","气质","人格"],a:3},
+{q:"自我是（）的核心部分。",o:["心理","社会","气质","人格"],a:3},
+{q:"认为如果一件不好的事发生了，将是非常可怕、非常糟糕，甚至是一场灾难的想法。这是一种不合理的信念，犯了（）的错误。",o:["绝对化","灾难化","过分概括化","以偏概全"],a:1},
+{q:"（）是在情绪的基础上产生的，进而发展成为情绪的深层核心。",o:["情感","认知","行为","意识"],a:0},
+{q:"近代心理卫生运动倡导者是（），他曾将自己的生活与感悟写成《自觉的心》。",o:["埃利斯","詹姆士","罗杰斯","比尔斯"],a:3},
+{q:"（）是注意到外界发生的事物（或人物），认知系统自动评估这件事情的感情色彩，因而触发接下来的情绪反应。",o:["认知评估","身体反应","表达","行动倾向"],a:0},
+{q:"埃里克森的成年早期应获得的品质是（）。",o:["爱和友谊","能力、勤奋","忠诚、自信","关心他人和创新"],a:0},
+{q:"儿童学会使用人称代词是在（）岁之后。",o:["4","2","3","1"],a:1},
+{q:"人格是人的整个精神面貌的表现，它不是单一的特质更不是多个特质或特征的简单堆砌，而是多个身心特质之间相互密切联系的一个有机组织，说明了人格的（）。",o:["可塑性","整体性","独特性","稳定性"],a:1},
+{q:"危机大部分是突然性的、人无法预知的，处于危机中的个体，想立即妥善解决危机也比较困难。这体现了心理危机的（）特征。",o:["时代性","复杂性","突发性","普遍性"],a:2},
+{q:"自我认识包括自我感觉、自我概念、自我观察、自我分析和（）。",o:["自我体验","自我理解","自我控制","自我评价"],a:3},
+{q:"下列哪项不是自我评价的方式（）。",o:["从活动的结果来认识自己","从以往成败的经验来认识自己","分析自己在生活中的表现","以他人的评价来改变自己"],a:3},
+{q:"（）是一种微弱、弥漫和持久的情绪，也就是我们平时说的心情。",o:["情感","心态","情绪体验","心境"],a:3},
+{q:"学习的联结理论首先是由（）提出的。",o:["赫尔","斯金纳","桑代克","华生"],a:2},
+{q:"美国社会学家霍曼斯，受经济交易理论的启发提出了著名的（）。",o:["经济法则","三维理论","社会交换理论","杠杆理论"],a:2},
+{q:"校风、班风、教师和同伴的对学生的人格起着影响作用。()",o:["正确","错误"],a:0},
+{q:"从所具有的品性看，情感一般不稳定，具有较大波动性。()",o:["正确","错误"],a:1},
+{q:"电影《金刚》中金刚和女主角的爱情是柏拉图式的爱情。",o:["正确","错误"],a:0},
+{q:"按照情绪发生强度、持续性和紧张度，可以把情绪分为心境、应激、激情",o:["正确","错误"],a:1},
+{q:"人格使人们的行为可以预测。()",o:["正确","错误"],a:0},
+{q:"焦虑症是一种以持久的心境低落为主要特征的神经症性障碍。()",o:["正确","错误"],a:1},
+{q:"大学生的学习不仅具有专业性，同时也具有多样性。()",o:["正确","错误"],a:0},
+{q:"单恋较多地出现在性格内向、敏感、富于幻想、自卑感强者身上。他们一般不采取攻击性的行动，只是沉迷于虚幻的情爱之中。()",o:["正确","错误"],a:0},
+{q:"大学生遭到教师当众点名批评,受到同学的排斥、讽刺,考试不及格,交不到知心的朋友,与父母交往或因父母教育方法不当等会引起交往性挫折。()",o:["正确","错误"],a:1},
+{q:"每个人都有着强大的潜能。",o:["正确","错误"],a:0},
+{q:"从众效应是指在群体作用下，个人调整与改变自己以求与他人保持一致。()",o:["正确","错误"],a:0},
+{q:"性格的可塑性比气质大。()",o:["正确","错误"],a:0},
+{q:"自慰是邪恶的，是不道德的，因此大学生要培养高尚情操，杜绝自慰现象的发生。()",o:["正确","错误"],a:1},
+{q:"职业素养是人的一种崇高的政治思想境界。",o:["正确","错误"],a:1},
+{q:"放松训练又称松弛反应训练或自我调整疗法,是一种通过机体的主动放松来增强对机体的自我控制能力的有效方法。()",o:["正确","错误"],a:0},
+{q:"情绪的ABC理论中，A是指诱发性事件，B指个体所遇到的诱发性事件之后产生的相应信念，即他对这一事件的想法、解释和评价，C指在特定的情景下，个体的情绪及行为的结果。()",o:["正确","错误"],a:0}
+];
+
+/* ================= 状态与本地存档 ================= */
+const LETTERS = ['A', 'B', 'C', 'D'];
+const STORAGE_KEY = 'mh_quiz_progress_v1';
+const state = { order: [], answers: [], idx: 0 };
+const $ = id => document.getElementById(id);
+
+function saveProgress() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      order: state.order,
+      answers: state.answers,
+      idx: state.idx
+    }));
+  } catch (e) { /* 隐私模式等无法写入时忽略 */ }
+}
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return false;
+    const data = JSON.parse(raw);
+    if (!data || !Array.isArray(data.order) || !Array.isArray(data.answers)) return false;
+
+    const order = data.order.filter(i => Number.isInteger(i) && i >= 0 && i < QUESTIONS.length);
+    if (!order.length) return false;
+
+    const answers = order.map((_, i) => {
+      const a = data.answers[i];
+      return (a === null || a === undefined) ? null : a;
+    });
+
+    let idx = Number.isInteger(data.idx) ? data.idx : 0;
+    if (idx < 0) idx = 0;
+    if (idx > order.length - 1) idx = order.length - 1;
+
+    state.order = order;
+    state.answers = answers;
+    state.idx = idx;
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+function clearProgress() {
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+}
+
+function startWith(list) {
+  state.order = list.slice();
+  state.answers = new Array(state.order.length).fill(null);
+  state.idx = 0;
+  $('resultOverlay').classList.add('hidden');
+  saveProgress();
+  render();
+}
+function startAll() {
+  startWith(QUESTIONS.map((_, i) => i));
+}
+
+/* ================= 渲染 ================= */
+function render() {
+  const total = state.order.length;
+  const qid = state.order[state.idx];
+  const q = QUESTIONS[qid];
+  const chosen = state.answers[state.idx];
+
+  $('progress').textContent = '第 ' + (state.idx + 1) + ' / ' + total + ' 题';
+  let correctCount = 0;
+  state.answers.forEach((a, i) => {
+    if (a !== null && a === QUESTIONS[state.order[i]].a) correctCount++;
+  });
+  $('score').textContent = '✓ ' + correctCount;
+  $('barFill').style.width = ((state.idx + 1) / total * 100) + '%';
+
+  $('qtext').textContent = q.q;
+
+  const box = $('options');
+  box.innerHTML = '';
+  q.o.forEach((text, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    const letter = document.createElement('span');
+    letter.className = 'letter';
+    letter.textContent = LETTERS[i];
+    const span = document.createElement('span');
+    span.className = 'otext';
+    span.textContent = text;
+    b.appendChild(letter);
+    b.appendChild(span);
+
+    if (chosen !== null) {
+      b.disabled = true;
+      if (i === q.a) b.classList.add('correct');
+      else if (i === chosen) b.classList.add('wrong');
+      else b.classList.add('dim');
+    }
+    b.addEventListener('click', () => choose(i));
+    box.appendChild(b);
+  });
+
+  const fb = $('feedback');
+  if (chosen === null) {
+    fb.className = 'feedback';
+    fb.textContent = '';
+  } else if (chosen === q.a) {
+    fb.className = 'feedback ok';
+    fb.textContent = '✓ 回答正确！';
+  } else {
+    fb.className = 'feedback no';
+    fb.textContent = '✗ 回答错误，正确答案是 ' + LETTERS[q.a] + '：' + q.o[q.a];
+  }
+
+  $('prevBtn').disabled = state.idx === 0;
+  $('nextBtn').textContent = (state.idx === total - 1) ? '查看结果' : '下一题';
+}
+
+function choose(i) {
+  if (state.answers[state.idx] !== null) return;
+  state.answers[state.idx] = i;
+  saveProgress();
+  render();
+}
+
+$('prevBtn').addEventListener('click', () => {
+  if (state.idx > 0) {
+    state.idx--;
+    saveProgress();
+    render();
+    scrollTop();
+  }
+});
+
+$('nextBtn').addEventListener('click', () => {
+  if (state.idx < state.order.length - 1) {
+    state.idx++;
+    saveProgress();
+    render();
+    scrollTop();
+  } else {
+    showResult();
+  }
+});
+
+function scrollTop() {
+  window.scrollTo(0, 0);
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+}
+
+/* ================= 结果 ================= */
+let lastWrong = [];
+
+function showResult() {
+  const total = state.order.length;
+  let correct = 0;
+  const wrong = [];
+  state.order.forEach((qid, i) => {
+    const a = state.answers[i];
+    if (a !== null && a === QUESTIONS[qid].a) correct++;
+    else wrong.push(qid);
+  });
+  lastWrong = wrong;
+
+  const rate = total ? Math.round(correct / total * 100) : 0;
+  $('rCorrect').textContent = correct;
+  $('rTotal').textContent = '/ ' + total;
+  $('rRate').textContent = '正确率 ' + rate + '%';
+  $('rEmoji').textContent = rate >= 90 ? '🏆' : rate >= 75 ? '🎉' : rate >= 60 ? '💪' : '📚';
+
+  $('rWrongBtn').style.display = wrong.length ? 'block' : 'none';
+  $('resultOverlay').classList.remove('hidden');
+}
+
+$('rWrongBtn').addEventListener('click', () => {
+  if (lastWrong.length) startWith(lastWrong);
+});
+
+$('rRestartBtn').addEventListener('click', () => {
+  startAll();
+  scrollTop();
+});
+
+/* ================= 重来按钮 ================= */
+$('resetBtn').addEventListener('click', () => {
+  if (confirm('确定清空当前进度，从第 1 题重新开始吗？')) {
+    clearProgress();
+    startAll();
+    scrollTop();
+  }
+});
+
+/* ================= 切后台 / 关闭前保存 ================= */
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) saveProgress();
+});
+window.addEventListener('pagehide', saveProgress);
+window.addEventListener('beforeunload', saveProgress);
+
+/* ================= 启动：有存档则恢复，否则从头开始 ================= */
+if (loadProgress()) {
+  $('resultOverlay').classList.add('hidden');
+  render();
+} else {
+  startAll();
+}
+</script>
+</body>
+</html>
