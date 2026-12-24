@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="心理刷题">
+<meta name="theme-color" content="#ffffff">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<title>大学生心理健康刷题（错题本）</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+    background: #eef1f6;
+    color: #1c1f26;
+    display: flex;
+    justify-content: center;
+    -webkit-text-size-adjust: 100%;
+  }
+  button, input, select { font-family: inherit; }
+  .app { width: 100%; max-width: 520px; min-height: 100vh; display: flex; flex-direction: column; background: #eef1f6; }
+  .topbar {
+    position: sticky; top: 0; z-index: 20; background: #ffffff;
+    padding: calc(10px + env(safe-area-inset-top)) 14px 8px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .06);
+  }
+  .row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #6b7280; font-weight: 500; gap: 6px; }
+  .right-group { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+  .score { color: #2bb673; font-weight: 700; white-space: nowrap; }
+  .reset { border: none; background: #eef1f6; color: #6b7280; font-size: 12px; padding: 5px 9px; border-radius: 999px; font-family: inherit; cursor: pointer; white-space: nowrap; }
+  .reset:active { transform: scale(.96); }
+  .reset.wrongbtn { background: #eef4ff; color: #4a7dff; font-weight: 600; }
+  .reset.wrongbtn b { font-weight: 700; }
+  .progressbar { height: 5px; background: #e6e9ef; border-radius: 3px; margin-top: 8px; overflow: hidden; }
+  .progressbar > div { height: 100%; width: 0; background: linear-gradient(90deg, #5b8def, #7aa5ff); border-radius: 3px; transition: width .28s ease; }
+  .filterbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 7px; font-size: 11px; color: #98a1b0; flex-wrap: wrap; }
+  .filterbar label { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .filterbar select { border: 1px solid #e4e8ef; border-radius: 8px; padding: 4px 6px; background: #f8fafc; color: #4a5568; font-size: 12px; font-family: inherit; max-width: 150px; }
+  .savehint { font-size: 10.5px; line-height: 1.2; color: #98a1b0; letter-spacing: .2px; }
+  .savehint.bad { color: #c2410c; font-weight: 600; }
+  .warn { background: #fff7e6; border: 1px solid #f5d8a8; color: #9a5b00; border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.5; margin-bottom: 12px; }
+  .warn.hidden { display: none; }
+  main { flex: 1; padding: 12px 12px 96px; }
+  .card { background: #ffffff; border-radius: 16px; padding: 16px 14px 18px; box-shadow: 0 4px 18px rgba(0, 0, 0, .06); }
+  .qmeta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; font-size: 11px; color: #6b7280; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #eef4ff; color: #4a7dff; font-weight: 600; font-size: 11px; line-height: 1.4; }
+  .badge.type { background: #f3f4f6; color: #4b5563; }
+  .badge.third { background: #fff2e8; color: #c2410c; }
+  .badge.done { background: #eafaf1; color: #147a4c; }
+  .badge.supp { background: #f5f3ff; color: #7c3aed; }
+  .qtext { font-size: 17px; line-height: 1.65; font-weight: 600; color: #1c1f26; word-break: break-word; }
+  .options { margin-top: 14px; display: flex; flex-direction: column; gap: 9px; }
+  .opt {
+    display: flex; gap: 10px; align-items: flex-start; width: 100%; text-align: left;
+    padding: 12px 13px; border-radius: 12px; border: 1.5px solid #e4e8ef; background: #fbfcfe;
+    font-size: 15px; line-height: 1.5; color: #2b303b; font-family: inherit; cursor: pointer;
+    transition: background .16s, border-color .16s, transform .1s;
+  }
+  .opt:active { transform: scale(.985); }
+  .opt .letter { flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%; background: #e8edf8; color: #4a6fa5; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; transition: background .16s, color .16s; }
+  .opt .opt-text { flex: 1; }
+  .opt.selected { border-color: #5b8def; background: #edf3ff; color: #2f55b3; }
+  .opt.selected .letter { background: #5b8def; color: #fff; }
+  .opt.correct { border-color: #2bb673; background: #eafaf1; color: #147a4c; }
+  .opt.correct .letter { background: #2bb673; color: #fff; }
+  .opt.wrong { border-color: #e5484d; background: #fdeeee; color: #b93a3f; }
+  .opt.wrong .letter { background: #e5484d; color: #fff; }
+  .opt.dim { opacity: .5; }
+  .opt:disabled { cursor: default; }
+  .fill-area { margin-top: 14px; font-size: 15.5px; line-height: 2; color: #1c1f26; }
+  .fill-input { display: inline-block; width: 132px; min-width: 72px; max-width: 210px; padding: 6px 8px; margin: 2px 3px; border: 1.5px solid #d9e0ea; border-radius: 8px; background: #fbfcfe; color: #1c1f26; font-size: 15px; text-align: center; font-family: inherit; }
+  .fill-input:focus { outline: none; border-color: #5b8def; background: #fff; box-shadow: 0 0 0 3px rgba(91, 141, 239, .12); }
+  .fill-input:disabled { opacity: .8; }
+  .submit-btn { margin-top: 14px; width: 100%; padding: 12px; border: none; border-radius: 12px; background: linear-gradient(135deg, #5b8def, #4a7dff); color: #fff; font-size: 15px; font-weight: 600; font-family: inherit; cursor: pointer; box-shadow: 0 4px 12px rgba(74, 125, 255, .3); }
+  .submit-btn:active { transform: scale(.98); }
+  .submit-btn:disabled { opacity: .45; cursor: default; }
+  .feedback { display: none; margin-top: 14px; padding: 12px; border-radius: 12px; font-size: 14px; line-height: 1.55; animation: fadeIn .22s ease; }
+  .feedback.ok { display: block; background: #eafaf1; }
+  .feedback.no { display: block; background: #fdeeee; }
+  .fb-title { font-weight: 700; font-size: 14.5px; margin-bottom: 4px; }
+  .fb-title.ok { color: #147a4c; }
+  .fb-title.no { color: #b93a3f; }
+  .ans-line { color: #1f2937; font-weight: 600; margin: 4px 0; font-size: 13.5px; line-height: 1.6; }
+  .kp-box { margin-top: 10px; background: #fff; border: 1px solid #e6e9ef; border-radius: 10px; overflow: hidden; text-align: left; }
+  .kp-box summary { cursor: pointer; padding: 10px 12px; font-size: 13px; font-weight: 600; color: #4a6fa5; list-style: none; }
+  .kp-box summary::-webkit-details-marker { display: none; }
+  .kp-box summary::before { content: "▸ "; }
+  .kp-box[open] summary::before { content: "▾ "; }
+  .kp-content { padding: 0 12px 12px; border-top: 1px solid #eef1f6; }
+  .src { font-size: 12.5px; color: #6b7280; margin-top: 8px; line-height: 1.5; }
+  .kp-title { font-size: 13px; font-weight: 700; color: #2f3a4a; margin-top: 8px; line-height: 1.5; }
+  .kp-text { font-size: 13.5px; color: #374151; white-space: pre-wrap; line-height: 1.7; margin-top: 4px; max-height: 46vh; overflow: auto; }
+  .kp-note { font-size: 12px; color: #c2410c; background: #fff7e6; border: 1px solid #f5d8a8; border-radius: 8px; padding: 8px 10px; margin-top: 8px; line-height: 1.5; }
+  .bottom {
+    position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 520px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    display: flex; gap: 10px; background: rgba(255, 255, 255, .95);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid #e6e9ef; z-index: 30;
+  }
+  button.nav { flex: 1; padding: 13px; border-radius: 12px; border: none; font-size: 16px; font-weight: 600; font-family: inherit; background: #eef1f6; color: #3a4252; cursor: pointer; transition: opacity .15s, transform .1s; }
+  button.nav:active { transform: scale(.97); }
+  button.nav:disabled { opacity: .38; cursor: default; }
+  button.nav.primary { background: linear-gradient(135deg, #5b8def, #4a7dff); color: #ffffff; box-shadow: 0 4px 12px rgba(74, 125, 255, .3); }
+  .overlay { position: fixed; inset: 0; background: rgba(15, 20, 30, .45); display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 50; }
+  .overlay.hidden { display: none; }
+  .result-card { background: #ffffff; border-radius: 20px; padding: 26px 22px 22px; width: 100%; max-width: 340px; text-align: center; animation: pop .26s cubic-bezier(.2, .9, .3, 1.2); }
+  @keyframes pop { from { transform: scale(.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .r-emoji { font-size: 40px; line-height: 1; }
+  .r-title { margin-top: 8px; font-size: 16px; color: #6b7280; }
+  .r-score { margin-top: 10px; font-size: 44px; font-weight: 800; color: #4a7dff; line-height: 1.1; }
+  .r-total { font-size: 20px; color: #98a1b0; font-weight: 600; margin-left: 4px; }
+  .r-rate { margin-top: 6px; font-size: 14px; color: #6b7280; }
+  .r-note { margin-top: 8px; font-size: 11.5px; color: #98a1b0; line-height: 1.5; }
+  .r-btns { margin-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+  .r-btns button { flex: none; width: 100%; }
+  .wrong-overlay { z-index: 60; padding: 12px; }
+  .wrong-card { background: #ffffff; border-radius: 18px; padding: 14px; width: 100%; max-width: 520px; max-height: 92vh; display: flex; flex-direction: column; animation: pop .22s ease; }
+  .wrong-head { display: flex; justify-content: space-between; align-items: center; font-size: 16px; font-weight: 700; padding: 2px 2px 10px; flex: 0 0 auto; }
+  .wrong-head .wrong-count { font-size: 12px; color: #6b7280; font-weight: 500; }
+  .wrong-actions { display: flex; gap: 8px; margin-bottom: 10px; flex: 0 0 auto; flex-wrap: wrap; }
+  .wrong-actions button { flex: 1; min-width: 120px; padding: 9px; border: none; border-radius: 10px; background: #eef1f6; color: #3a4252; font-weight: 600; font-size: 13px; font-family: inherit; cursor: pointer; }
+  .wrong-actions button.primary { background: #eef4ff; color: #4a7dff; }
+  .wrong-actions button:disabled { opacity: .4; cursor: default; }
+  .wrong-list { overflow: auto; flex: 1; min-height: 0; padding-right: 2px; }
+  .wrong-empty { color: #98a1b0; font-size: 14px; text-align: center; padding: 30px 10px; line-height: 1.7; }
+  .wrong-item { border: 1px solid #e6e9ef; border-radius: 12px; background: #fbfcfe; margin-bottom: 10px; overflow: hidden; }
+  .wrong-item summary { cursor: pointer; padding: 11px 12px; font-size: 14px; line-height: 1.5; color: #2b303b; list-style: none; }
+  .wrong-item summary::-webkit-details-marker { display: none; }
+  .wrong-item summary .w-meta { font-size: 11px; color: #6b7280; margin-bottom: 4px; line-height: 1.6; }
+  .wrong-item summary .w-q { display: block; font-weight: 600; }
+  .wrong-item summary .w-src { font-size: 11.5px; color: #6b7280; margin-top: 5px; line-height: 1.5; }
+  .wrong-item summary .w-more { font-size: 11px; color: #4a7dff; margin-top: 3px; }
+  .wrong-body { padding: 0 12px 12px; border-top: 1px solid #eef1f6; }
+  .wrong-line { font-size: 13px; margin-top: 8px; color: #374151; line-height: 1.6; }
+  .wrong-line b { color: #1f2937; }
+  .wrong-item .kp-text { max-height: 40vh; }
+  .muted { color: #98a1b0; }
+  .hidden { display: none !important; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="row">
+      <span id="progress">未刷 1 / 321</span>
+      <span class="right-group">
+        <span class="score" id="score">✓ 0</span>
+        <button class="reset wrongbtn" id="wrongBtn" type="button">错题本 <b id="wrongCount">0</b></button>
+        <button class="reset" id="resetBtn" type="button">重来</button>
+      </span>
+    </div>
+    <div class="progressbar"><div id="barFill"></div></div>
+    <div class="filterbar">
+      <label>范围
+        <select id="rangeSelect">
+          <option value="unbrushed">未刷</option>
+          <option value="all">全部</option>
+          <option value="wrong">错题</option>
+        </select>
+      </label>
+      <span class="savehint" id="saveHint" aria-live="polite">自动保存</span>
+    </div>
+  </header>
+  <main>
+    <div class="warn hidden" id="storageWarn">⚠️ 当前浏览器无法保存进度和错题本。请关闭无痕模式，或换用 Safari 正常窗口打开；否则切到别的 App 后进度可能丢失。</div>
+    <div class="card">
+      <div class="qmeta" id="qmeta"></div>
+      <div class="qtext" id="qtext"></div>
+      <div class="options" id="options"></div>
+      <div class="fill-area hidden" id="fillArea"></div>
+      <button class="submit-btn hidden" id="submitBtn" type="button">提交答案</button>
+      <div class="feedback" id="feedback"></div>
+    </div>
+  </main>
+  <footer class="bottom">
+    <button class="nav" id="prevBtn" type="button">上一题</button>
+    <button class="nav primary" id="nextBtn" type="button">下一题</button>
+  </footer>
+</div>
+
+<div class="overlay hidden" id="resultOverlay">
+  <div class="result-card">
+    <div class="r-emoji" id="rEmoji">🎉</div>
+    <div class="r-title">本轮完成</div>
+    <div class="r-score"><span id="rCorrect">0</span><span class="r-total" id="rTotal">/ 0</span></div>
+    <div class="r-rate" id="rRate">正确率 0%</div>
+    <div class="r-note" id="rNote"></div>
+    <div class="r-btns">
+      <button class="nav primary" id="rWrongBtn" type="button">只做本轮错题</button>
+      <button class="nav" id="rWrongBookBtn" type="button">查看错题本</button>
+      <button class="nav" id="rRestartBtn" type="button">重新开始</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay wrong-overlay hidden" id="wrongOverlay">
+  <div class="wrong-card">
+    <div class="wrong-head">
+      <div>错题本 <span class="wrong-count" id="wrongBookCount"></span></div>
+      <button class="reset" id="wrongClose" type="button">返回</button>
+    </div>
+    <div class="wrong-actions">
+      <button class="primary" id="wrongRedo" type="button">只做错题</button>
+      <button id="wrongClear" type="button">清空错题本</button>
+    </div>
+    <div class="wrong-list" id="wrongList"></div>
+  </div>
+</div>
+
+<script id="quizData" type="application/json">{"meta":{"total":402,"unbrushed":321,"done":81,"types":{"single":240,"multi":69,"tf":78,"fill":15},"origins":{"第一/二轮":242,"第三轮":160},"knowledge_count":28},"questions":[{"id":"S1","type":"single","num":1,"q":"“感受到一种发至心灵深处的颤栗、欣快、满足、超然的情绪体验，并由此获得的人性解放，心灵自由，照亮了他们的一生”，这种兴奋与欢愉的感觉，心理学上被称为（）。","done":true,"origin":"第一/二轮","kp_id":"X1","options":["绝妙感受","高峰体验","高峰感受","至高体验"],"answer":1},{"id":"S2","type":"single","num":2,"q":"（）是一种强烈的、短暂的、具有爆发性的情绪状态，常常伴有难以克制的冲动性行为。","done":true,"origin":"第一/二轮","kp_id":"C5","options":["激情","暴怒","狂喜","恐惧"],"answer":0},{"id":"S3","type":"single","num":3,"q":"埃里克森的自我理论中认为，在人的发展中，逐渐形成的自我，在个人及其（）的交互作用中，起着主导和整合的作用。","done":true,"origin":"第一/二轮","kp_id":"X13","options":["亲人","他人","社会","周围环境"],"answer":3},{"id":"S4","type":"single","num":4,"q":"（）类型的人表现为行为孤僻，多愁善感，动作迟缓，情绪体验深刻。","done":true,"origin":"第一/二轮","kp_id":"C5","options":["多血质","胆汁质","粘液质","抑郁质"],"answer":3},{"id":"S5","type":"single","num":5,"q":"“他们长大成人后，通常拒绝承认自己的依恋需要，认为恋爱的失败对生活影响不大，更专注于工作。在形容最重要的爱情关系时，他们谈论最多的是情绪上的起伏、嫉妒和对亲密关系的恐惧。”，这段话描述的是（）类型依恋风格。","done":true,"origin":"第一/二轮","kp_id":"X15","options":["安全型","控制型","矛盾-焦虑型","回避型"],"answer":3},{"id":"S6","type":"single","num":6,"q":"生命的不可逆性说明生命是()。","done":true,"origin":"第一/二轮","kp_id":"C11","options":["生命是奇妙的","生命是独特的","生命是美好的","生命是珍贵的"],"answer":3},{"id":"S7","type":"single","num":7,"q":"埃里克森的自我发展学说中青春期的主要冲突是（）。","done":true,"origin":"第一/二轮","kp_id":"X13","options":["自我同一-角色混乱","主动感-内疚感","亲密感-孤独感","勤奋感-自卑感"],"answer":0},{"id":"S8","type":"single","num":8,"q":"（）程度的考试焦虑，能使大学生取得最好的学习效率。","done":true,"origin":"第一/二轮","kp_id":"C6","options":["较高","中等","较低","无"],"answer":1},{"id":"S9","type":"single","num":9,"q":"美国著名心理学家麦克利兰于1973年提出了一个著名的理论是()","done":true,"origin":"第一/二轮","kp_id":"X10","options":["能力素质模型","胜任素质模型","职业素质冰山模型","素质洋葱模型"],"answer":2},{"id":"S10","type":"single","num":10,"q":"对患者个人的社会功能和家庭的影响也最为严重的精神类疾病是（）。","done":true,"origin":"第一/二轮","kp_id":"C10","options":["焦虑症","强迫症","抑郁症","精神分裂症"],"answer":3},{"id":"S11","type":"single","num":11,"q":"要发展好自我，首先需要对自我有一个（）。","done":true,"origin":"第一/二轮","kp_id":"X4","options":["感悟","认识","观察","批判"],"answer":1},{"id":"S12","type":"single","num":12,"q":"（）类型的人表现为行动缓慢、注意稳定不易转移、自制力强、不善随机应变。","done":true,"origin":"第一/二轮","kp_id":"X6","options":["多血质","胆汁质","粘液质","抑郁质"],"answer":2},{"id":"S13","type":"single","num":13,"q":"在埃里克森的自我发展理论中，自我同一性和角色混乱的冲突对应是哪个时期？","done":true,"origin":"第一/二轮","kp_id":"X13","options":["儿童期","中年期","青少年期","青春期"],"answer":3},{"id":"S14","type":"single","num":14,"q":"过度的自我否定、自我怀疑和强烈的自卑心理的根本原因是（）。","done":true,"origin":"第一/二轮","kp_id":"C2","options":["无法取得理想中的目标","无法面对客观的分析、评价自己","无法做到好的成绩","无法得到他人的肯定"],"answer":1},{"id":"S15","type":"single","num":15,"q":"学习焦虑是学生感到来自现实的或预想的学习情境对自己的（）构成威胁而产生某种担忧的心理反应倾向。","done":true,"origin":"第一/二轮","kp_id":"C6","options":["能力","成绩","表现","自尊心"],"answer":3},{"id":"S16","type":"single","num":16,"q":"造成大学生心理问题的最重要因素为（）","done":true,"origin":"第一/二轮","kp_id":"C1","options":["生理因素","社会文化因素","家庭因素","学校因素"],"answer":2},{"id":"S17","type":"single","num":17,"q":"心理危机在一定意义上是每个人成长过程中都会遇到问题,没有人能够幸免,对于成长中的大学生也不例外体现了心理危机的()特征。","done":true,"origin":"第一/二轮","kp_id":"C11","options":["普遍性","突发性","时代性","复杂性"],"answer":0},{"id":"S18","type":"single","num":18,"q":"心理学家罗洛·梅认为人类的爱情包含着四个要素，下列哪个不属于爱的要素的是（）。","done":true,"origin":"第一/二轮","kp_id":"X1","options":["认识","关心","尊重","喜欢"],"answer":3},{"id":"S19","type":"single","num":19,"q":"大学生在性心理的发展阶段中，属于（）。","done":true,"origin":"第一/二轮","kp_id":"X8","options":["异性磨合期","异性恋爱期","异性接近期","异性疏远期"],"answer":1},{"id":"S20","type":"single","num":20,"q":"弗洛伊德认为人格包含本我、自我和（）。","done":true,"origin":"第一/二轮","kp_id":"X6","options":["超我","类我","客我","主我"],"answer":0},{"id":"S21","type":"single","num":21,"q":"著名教育家杜威认为，学习是（）改造和改组的过程。","done":true,"origin":"第一/二轮","kp_id":"C6","options":["经验","记忆","感觉","思维"],"answer":0},{"id":"S22","type":"single","num":22,"q":"（）是既主观体验的深化，又是外在情绪表现的基础，在情绪结构中起着承上启下作用。","done":true,"origin":"第一/二轮","kp_id":"C5","options":["内省的情绪体验","情绪的生理变化","情绪的外在表现","情绪的转化系统"],"answer":1},{"id":"S23","type":"single","num":23,"q":"（）情绪表现为担忧，如担忧自己能否在新的环境独自学习和生活，担忧别人对自己的看法，担忧专业选择与未来就业等问题。","done":true,"origin":"第一/二轮","kp_id":"C5","options":["强迫","焦虑","抑郁","恐惧"],"answer":1},{"id":"S24","type":"single","num":24,"q":"小明在失恋后，将自己的精力投入到学习中，渐渐忘却了失恋的痛苦，这是属于情绪调节策略中的（）。","done":true,"origin":"第一/二轮","kp_id":"C5","options":["正确认识自我","转移调节法","换位思考法","自我激励法"],"answer":1},{"id":"S25","type":"single","num":25,"q":"有的人开放自然，有的人顽固自守，有的人沉默寡言，有的人豪爽，有的人谨慎等，体现了人格的（）。","done":true,"origin":"第一/二轮","kp_id":"X4","options":["独特性","可塑性","整体性","稳定性"],"answer":0},{"id":"S26","type":"single","num":26,"q":"大学生的普遍年龄一般在18-25岁之间，从心理学的观点来看，正处于（）。","done":true,"origin":"第一/二轮","kp_id":"X1","options":["青年晚期","青春期","青年中期","青年早期"],"answer":2},{"id":"S27","type":"single","num":27,"q":"逻辑记忆力发展的最高峰是在（）。","done":true,"origin":"第一/二轮","kp_id":"X2","options":["30-35","20-25","15-20","25-30"],"answer":1},{"id":"S28","type":"single","num":28,"q":"大学生自我意识发展的规律是（）。","done":true,"origin":"第一/二轮","kp_id":"C2","options":["矛盾-分化-统一","分化-统一-矛盾","分化-矛盾-统","统一-分化-矛盾"],"answer":2},{"id":"S29","type":"single","num":29,"q":"弗洛姆认为成熟的爱应具备五大特征，下列不属于这五大特征的是（）。","done":true,"origin":"第一/二轮","kp_id":"X15","options":["了解","责任","给予","激情"],"answer":3},{"id":"S30","type":"single","num":30,"q":"职业生涯发展研究领域权威人物舒伯将人生职业生涯发展划分为()个阶段","done":true,"origin":"第一/二轮","kp_id":"X10","options":["三","六","四","五"],"answer":3},{"id":"S31","type":"single","num":31,"q":"人本主义心理学认为人的本能是（）。","done":true,"origin":"第一/二轮","kp_id":"X1","options":["成熟和发展","生长和成熟","成熟和改变","生长和发展"],"answer":3},{"id":"S32","type":"single","num":32,"q":"下列不属于压力含义的是()","done":true,"origin":"第一/二轮","kp_id":"X16","options":["外界刺激","身心紧张状态","情绪失控","紧张性反应"],"answer":1},{"id":"S33","type":"single","num":33,"q":"如果双亲对儿童既有要求又给他们一定自由，使之有某种自主权，会使儿童形成民主的行为。这说明舒茨提出的（）的重要性。","done":true,"origin":"第一/二轮","kp_id":"X4","options":["自尊需要","包容需要","情感需要","支配需要"],"answer":3},{"id":"S34","type":"single","num":34,"q":"（）类型的人表现为活泼好动、反应敏捷、情绪发生快而多变。","done":true,"origin":"第一/二轮","kp_id":"X6","options":["胆汁质","多血质","抑郁质","粘液质"],"answer":1},{"id":"S35","type":"single","num":35,"q":"被他人的接受和关爱所引起的感受，如果情境被评价为安全的、高度确定的和需要低付出的，就会引起的感觉是（）。","done":true,"origin":"第一/二轮","kp_id":"X2","options":["快乐","自豪","兴趣","满意"],"answer":3},{"id":"S36","type":"single","num":36,"q":"“物以类聚，人以群分”这句话说的是人际关系中的（）。","done":true,"origin":"第一/二轮","kp_id":"X12","options":["时空邻近性","群体差异性","态度相似性","需求互补性"],"answer":2},{"id":"S37","type":"single","num":37,"q":"（）是一种轻微的、持久而平静的情绪状态，具有渲染性和弥漫性的特点。","done":true,"origin":"第一/二轮","kp_id":"C5","options":["情感","心境","心态","情绪体验"],"answer":1},{"id":"S38","type":"single","num":38,"q":"布伦南提出的成年人爱情依恋理论，认为早期依恋体验对成年人以何种方式维系亲密关系会产生重大影响。和婴儿一样，成年人的依恋风格也可分为三类，下列不属于依恋风格类型的是（）。","done":true,"origin":"第一/二轮","kp_id":"X15","options":["安全型","控制型","回避型","矛盾-焦虑型"],"answer":1},{"id":"S39","type":"single","num":39,"q":"入学、离开父母、退休等都有可能引发()危机。","done":true,"origin":"第一/二轮","kp_id":"C11","options":["境遇性危机","成长性危机","暂时性危机","存在性危机"],"answer":1},{"id":"S40","type":"single","num":40,"q":"（）类型的人表现为精力旺盛、热情奔放、急躁、莽撞、易感情用事、自制力差。","done":true,"origin":"第一/二轮","kp_id":"X6","options":["胆汁质","抑郁质","粘液质","多血质"],"answer":0},{"id":"S41","type":"single","num":41,"q":"周恩来的“为中华之崛起而读书”属于哪种学习动机（）。","done":true,"origin":"第一/二轮","kp_id":"C6","options":["外部动机","远景性学习动机","近景性学习动机","内部动机"],"answer":3},{"id":"S42","type":"single","num":42,"q":"心情不好时，可以假想“我今天真高兴”、“我特别快乐”，这样过一段时间可能就会感到自己真的高兴和自信了，这是（）的效果。","done":true,"origin":"第一/二轮","kp_id":"C5","options":["自我安慰","积极想象","自我鼓励","积极暗示"],"answer":3},{"id":"S43","type":"single","num":43,"q":"根据弗洛伊德学说，心理发展的动力来自于（）。","done":true,"origin":"第一/二轮","kp_id":"X6","options":["心理潜能","自我实现","性本能","学习"],"answer":2},{"id":"S44","type":"single","num":44,"q":"（）是指与他人比较，发现自己在才能，名誉，地位或境遇等方面不如别人而产生的一种有羞愧，愤怒，怨恨等组成的复杂情绪状态。","done":true,"origin":"第一/二轮","kp_id":"C5","options":["焦虑","嫉妒","恐惧","羞耻"],"answer":1},{"id":"S45","type":"single","num":45,"q":"（）是指仅仅依据某人身上一种或几种突出特征来概括其它一些未曾了解的人格特征的心理倾向。","done":true,"origin":"第一/二轮","kp_id":"X12","options":["特质印象","印象形成","晕轮效应","近因效应"],"answer":2},{"id":"S46","type":"single","num":46,"q":"根据人际关系的三维理论，在人际互动过程中，人都有三种基本的需要，即包容需要、（）需要和情感需要。","done":true,"origin":"第一/二轮","kp_id":"X12","options":["维系","支配","满足","占有"],"answer":1},{"id":"S47","type":"single","num":47,"q":"林黛玉的气质类型属于（）。","done":true,"origin":"第一/二轮","kp_id":"X6","options":["多血质","胆汁质","抑郁质","粘液质"],"answer":2},{"id":"S48","type":"single","num":48,"q":"对什么事物都怀有认为必须或不会发生的信念，它通常与“必须”，“应该”这类字眼连在一起，这是犯了（）的错误。","done":true,"origin":"第一/二轮","kp_id":"X14","options":["过分概括","灾难化","绝对化","以偏概全"],"answer":2},{"id":"S49","type":"single","num":49,"q":"适应问题最容易出现在（）学生中。","done":true,"origin":"第一/二轮","kp_id":"C1","options":["大一","大四","大二","大三"],"answer":0},{"id":"S50","type":"single","num":50,"q":"心理学家莫斯汀提出的爱情阶段理论认为亲密关系的发展，依双方接触的次数多少依次可分为（）三阶段。","done":true,"origin":"第一/二轮","kp_id":"X15","options":["刺激-角色-价值","角色-价值-刺激","刺激-价值-角色","角色-刺激-价值"],"answer":2},{"id":"S51","type":"single","num":51,"q":"个体比较稳定的心理特征的总和被称为（）。","done":true,"origin":"第一/二轮","kp_id":"X6","options":["意志","性格","气质","人格"],"answer":3},{"id":"S52","type":"single","num":52,"q":"自我是（）的核心部分。","done":true,"origin":"第一/二轮","kp_id":"X6","options":["心理","社会","气质","人格"],"answer":3},{"id":"S53","type":"single","num":53,"q":"认为如果一件不好的事发生了，将是非常可怕、非常糟糕，甚至是一场灾难的想法。这是一种不合理的信念，犯了（）的错误。","done":true,"origin":"第一/二轮","kp_id":"X14","options":["绝对化","灾难化","过分概括化","以偏概全"],"answer":1},{"id":"S54","type":"single","num":54,"q":"（）是在情绪的基础上产生的，进而发展成为情绪的深层核心。","done":true,"origin":"第一/二轮","kp_id":"C5","options":["情感","认知","行为","意识"],"answer":0},{"id":"S55","type":"single","num":55,"q":"近代心理卫生运动倡导者是（），他曾将自己的生活与感悟写成《自觉的心》。","done":true,"origin":"第一/二轮","kp_id":"C1","options":["埃利斯","詹姆士","罗杰斯","比尔斯"],"answer":3},{"id":"S56","type":"single","num":56,"q":"（）是注意到外界发生的事物（或人物），认知系统自动评估这件事情的感情色彩，因而触发接下来的情绪反应。","done":true,"origin":"第一/二轮","kp_id":"X2","options":["认知评估","身体反应","表达","行动倾向"],"answer":0},{"id":"S57","type":"single","num":57,"q":"埃里克森的成年早期应获得的品质是（）。","done":true,"origin":"第一/二轮","kp_id":"X13","options":["爱和友谊","能力、勤奋","忠诚、自信","关心他人和创新"],"answer":0},{"id":"S58","type":"single","num":58,"q":"儿童学会使用人称代词是在（）岁之后。","done":true,"origin":"第一/二轮","kp_id":"C2","options":["4","2","3","1"],"answer":1},{"id":"S59","type":"single","num":59,"q":"人格是人的整个精神面貌的表现，它不是单一的特质更不是多个特质或特征的简单堆砌，而是多个身心特质之间相互密切联系的一个有机组织，说明了人格的（）。","done":true,"origin":"第一/二轮","kp_id":"X6","options":["可塑性","整体性","独特性","稳定性"],"answer":1},{"id":"S60","type":"single","num":60,"q":"危机大部分是突然性的、人无法预知的,处于危机中的个体,想立即妥善解决危机也比较困难体现了心理危机的()特征。","done":true,"origin":"第一/二轮","kp_id":"C11","options":["时代性","复杂性","突发性","普遍性"],"answer":2},{"id":"S61","type":"single","num":61,"q":"自我认识包括自我感觉、自我概念、自我观察、自我分析和（）。","done":true,"origin":"第一/二轮","kp_id":"C2","options":["自我体验","自我理解","自我控制","自我评价"],"answer":3},{"id":"S62","type":"single","num":62,"q":"下列哪项不是自我评价的方式（）。","done":true,"origin":"第一/二轮","kp_id":"C2","options":["从活动的结果来认识自己","从以往成败的经验来认识自己","分析自己在生活中的表现","以他人的评价来改变自己"],"answer":3},{"id":"S63","type":"single","num":63,"q":"（）是一种微弱、弥漫和持久的情绪，也就是我们平时说的心情。","done":true,"origin":"第一/二轮","kp_id":"C5","options":["情感","心态","情绪体验","心境"],"answer":3},{"id":"S64","type":"single","num":64,"q":"学习的联结理论首先是由（）提出的。","done":true,"origin":"第一/二轮","kp_id":"X5","options":["赫尔","斯金纳","桑代克","华生"],"answer":2},{"id":"S65","type":"single","num":65,"q":"美国社会学家霍曼斯，受经济交易理论的启发提出了著名的（）。","done":true,"origin":"第一/二轮","kp_id":"X12","options":["经济法则","三维理论","社会交换理论","杠杆理论"],"answer":2},{"id":"S66","type":"single","num":66,"q":"根据彩虹图理论，在爱情中不会将真实的情感投入，常更换对象，且重视的是过程而非结果；不承担爱的责任，寻求刺激与新鲜感，这种爱情模式称为（）。","done":false,"origin":"第一/二轮","kp_id":"X15","options":["情欲之爱","现实之爱","依附之爱","游戏之爱"],"answer":3},{"id":"S67","type":"single","num":67,"q":"心理咨询最重要的原则是（）。","done":false,"origin":"第一/二轮","kp_id":"X7","options":["保密性","教育性","发展性","平等性"],"answer":0},{"id":"S68","type":"single","num":68,"q":"学习的联结理论认为学习是（）到（）的联结。","done":false,"origin":"第一/二轮","kp_id":"X5","options":["条件、情景","刺激、反应","条件、心理","刺激、心理"],"answer":1},{"id":"S69","type":"single","num":69,"q":"生理学和心理学研究表明，（）对情绪起着调节和整合作用。","done":false,"origin":"第一/二轮","kp_id":"X1","options":["中枢神经系统","植物神经系统","自主呼吸系统","交感神经系统"],"answer":0},{"id":"S70","type":"single","num":70,"q":"这类爱情崇尚过程，不在乎结果，往往并不能持久，大学生恋爱大多数属于此种类型，根据斯腾伯格的爱情三元理论，这种爱情类型为（）。","done":false,"origin":"第一/二轮","kp_id":"X15","options":["迷恋式爱情","浪漫式爱情","愚蠢式爱情","伴侣式爱情"],"answer":1},{"id":"S71","type":"single","num":71,"q":"（）是人的天性，无好坏之分。","done":false,"origin":"第一/二轮","kp_id":"X6","options":["性情","性格","气质","脾气"],"answer":2},{"id":"S72","type":"single","num":72,"q":"在人际关系中，（）起到了唤起、控制和改变情感作用，对人际关系起着调节作用。","done":false,"origin":"第一/二轮","kp_id":"X12","options":["情感","意识","认知","行为"],"answer":2},{"id":"S73","type":"single","num":73,"q":"所谓（），是指认知过程中，人们假定对方与自己有相同之处，把自己的特征归于他人身上的心理倾向。","done":false,"origin":"第一/二轮","kp_id":"C3","options":["投射作用","以己度人","总体印象","概括定型"],"answer":0},{"id":"S74","type":"single","num":74,"q":"下列不属于大学生恋爱特点的是（）。","done":false,"origin":"第一/二轮","kp_id":"C7","options":["突击性","易变性","浪漫性","单一性"],"answer":3},{"id":"S75","type":"single","num":75,"q":"（）是以经常发生的不符合社会规范行为为特征的一类人格障碍，是至今为止研究最多的一类。","done":false,"origin":"第一/二轮","kp_id":"X6","options":["依赖型人格障碍","反社会型人格障碍","自恋型人格障碍","偏执型人格障碍"],"answer":1},{"id":"S76","type":"single","num":76,"q":"埃里克森的自我理论中，婴儿时期对应的自我发展中的（）。","done":false,"origin":"第一/二轮","kp_id":"X13","options":["信任","自我统一性","自信","坚强"],"answer":0},{"id":"S77","type":"single","num":77,"q":"下列哪一项不属于柏拉图的爱情观：（）","done":false,"origin":"第一/二轮","kp_id":"C7","options":["对你与她来说你们彼此是唯一的","可以同时爱恋几个人","最浪漫的爱情是纯精神的，肉体需要是兽性而非人性","恋爱中必须男女平等"],"answer":1},{"id":"S78","type":"single","num":78,"q":"凤姐的表现是（）。","done":false,"origin":"第一/二轮","kp_id":"X6","options":["依赖型人格障碍","强迫型人格障碍","自恋型人格障碍","偏执型人格障碍"],"answer":2},{"id":"S79","type":"single","num":79,"q":"强调危机事件给人的心理带来的巨大冲击是指()。","done":false,"origin":"第一/二轮","kp_id":"C11","options":["困难","心理危机","危机","应激"],"answer":1},{"id":"S80","type":"single","num":80,"q":"对他人冷淡，但期待他人对自己亲密是指人际互动六种人际关系取向中的（）。","done":false,"origin":"第一/二轮","kp_id":"X12","options":["主动支配式：控制他人、运用权力","被动支配式：期待他人引导、愿意追随他人","被动感情式","主动感情式：表现为对他人喜爱、友善、同情和亲密"],"answer":2},{"id":"S81","type":"single","num":81,"q":"“乔韩窗口理论”认为自我都有部分，包括公开的自我、盲目的自我、秘密的自我和（）。","done":false,"origin":"第一/二轮","kp_id":"C2","options":["隐藏的自我","莫名的自我","发现的自我","未知的自我"],"answer":3},{"id":"S82","type":"single","num":82,"q":"桑代克做实验用的动物是（）。","done":false,"origin":"第一/二轮","kp_id":"X5","options":["狗","猩猩","老鼠","猫"],"answer":3},{"id":"S83","type":"single","num":83,"q":"学习疲劳是指学习者由于学习过度或学习方法不当而产生的（）逐渐降低，并伴有渴望停止学习活动的生理和心理现象。","done":false,"origin":"第一/二轮","kp_id":"C6","options":["学习效率","学习热情","学习成绩","学习兴趣"],"answer":0},{"id":"S84","type":"single","num":84,"q":"人格是稳定的，同时也是可以改变的，表明人格具有（）。","done":false,"origin":"第一/二轮","kp_id":"X6","options":["稳定性","独特性","整体性","可塑性"],"answer":3},{"id":"S85","type":"single","num":85,"q":"个体的与众不同说明生命是()。","done":false,"origin":"第一/二轮","kp_id":"C11","options":["生命是珍贵的","生命是独特的","生命是美好的","生命是奇妙的"],"answer":1},{"id":"S87","type":"single","num":87,"q":"职业兴趣理论是由谁提出来的?()","done":false,"origin":"第一/二轮","kp_id":"X10","options":["约翰·霍兰德","迈尔斯","布莱格斯","荣格"],"answer":0},{"id":"S88","type":"single","num":88,"q":"自我意识走向成熟的标志是（）。","done":false,"origin":"第一/二轮","kp_id":"C2","options":["自我意识的统一","自我意识的矛盾","自我意识的分化","自我意识的整合"],"answer":2},{"id":"S89","type":"single","num":89,"q":"艾克曼提出人类的4种基本情绪为（）。","done":false,"origin":"第一/二轮","kp_id":"C5","options":["喜、怒、哀、乐","喜、怒、哀、惧","喜、怒、恐、惧","悲、喜、怒、哀"],"answer":1},{"id":"S90","type":"single","num":90,"q":"（）表现为把交往对象机械地归入某一类群体中，并把自己对该类群体的习惯化概括加到交往对象身上。","done":false,"origin":"第一/二轮","kp_id":"X12","options":["刻板印象","第一印象","印象形成","总体印象"],"answer":0},{"id":"S91","type":"single","num":91,"q":"“有其父必有其子”体现了（）对人格的影响。","done":false,"origin":"第一/二轮","kp_id":"X6","options":["遗传因素","个人认知","家庭环境","社会环境"],"answer":2},{"id":"S92","type":"single","num":92,"q":"根据约翰·霍兰德的理论,E型属于哪一型()","done":false,"origin":"第一/二轮","kp_id":"X10","options":["实际型","常规型","社会型","企业型"],"answer":3},{"id":"S93","type":"single","num":93,"q":"解决对于未来的迷茫和焦虑的最好方式是（）。","done":false,"origin":"第一/二轮","kp_id":"C5","options":["调节情绪，抵制焦虑","不想未来，只看现在","做好规划，确立目标","冥思苦想，闭关修炼"],"answer":2},{"id":"S94","type":"single","num":94,"q":"在人际交往中，（）是交往双方在情感上的满意程度和亲疏关系，是与人的交往需要相联系的一种体验，反映出对交往现状的满意程度。","done":false,"origin":"第一/二轮","kp_id":"X12","options":["意识成分","行为成分","情感成分","认知成分"],"answer":2},{"id":"S95","type":"single","num":95,"q":"（）是一个人的心理活动与行为表现的复杂统一体，一旦形成就具有相对的稳定性。","done":false,"origin":"第一/二轮","kp_id":"X6","options":["人格","意志","情绪","能力"],"answer":0},{"id":"S96","type":"single","num":96,"q":"情绪与有机体的（）紧密相连。","done":false,"origin":"第一/二轮","kp_id":"X4","options":["快乐","外界刺激","需要","生物节律"],"answer":2},{"id":"S97","type":"single","num":97,"q":"在印象形成过程中，最初获得的信息的影响比后来获得的信息的影响更大的现象，称为（）。","done":false,"origin":"第一/二轮","kp_id":"X12","options":["定向作用","印象管理","首因效应","第一印象"],"answer":2},{"id":"S98","type":"single","num":98,"q":"情绪的四维理论是由心理学家（）提出的。","done":false,"origin":"第一/二轮","kp_id":"X1","options":["伊扎德","巴拉克","华生","巴甫洛夫"],"answer":0},{"id":"S99","type":"single","num":99,"q":"为了得到老师的表扬和家长的奖励而学习的动机属于（）","done":false,"origin":"第一/二轮","kp_id":"X4","options":["内部动机","远景性学习动机","外部动机","近景性学习动机"],"answer":2},{"id":"S100","type":"single","num":100,"q":"（）是指在多种刺激一次出现的时候，印象的形成主要取决于后来出现的刺激。","done":false,"origin":"第一/二轮","kp_id":"X12","options":["板印象","近因效应","首因效应","光环效应"],"answer":1},{"id":"S101","type":"single","num":101,"q":"人的一切心理活动的最基本的心理前提是（）。","done":false,"origin":"第一/二轮","kp_id":"X3","options":["思维正常","情绪稳定","意志健全","智力正常"],"answer":3},{"id":"S102","type":"single","num":102,"q":"下列不属于大学生心理健康标准的是（）。","done":false,"origin":"第一/二轮","kp_id":"C1","options":["了解与悦纳自我","没有消极情绪","人际关系和谐","智力正常"],"answer":1},{"id":"S103","type":"single","num":103,"q":"人类个体或群体无法利用现有资源和惯常应对机制加以处理的事件和遭遇称为()。","done":false,"origin":"第一/二轮","kp_id":"C9","options":["应激","心理危机","危机","困难"],"answer":2},{"id":"S104","type":"single","num":104,"q":"刻板印象具有（）意义，使人的社会知觉过程简化。","done":false,"origin":"第一/二轮","kp_id":"X2","options":["消极","社会适应","概括定型","破坏性"],"answer":1},{"id":"S105","type":"single","num":105,"q":"情绪ABC理论是由美国临床心理学家（）提出的。","done":false,"origin":"第一/二轮","kp_id":"X14","options":["艾利斯","艾宾浩斯","埃里克森","弗洛伊德"],"answer":0},{"id":"S106","type":"single","num":106,"q":"（）是指出乎意料的紧张或危险情景所引发的情绪状态。","done":false,"origin":"第一/二轮","kp_id":"C5","options":["应急状态","危机状态","应激状态","激情状态"],"answer":2},{"id":"S107","type":"single","num":107,"q":"心理问题是指所有各种心理及行为异常情形，通常把心理问题根据其严重程度由轻至重分为（）。","done":false,"origin":"第一/二轮","kp_id":"C10","options":["心理困惑、精神疾病、心理障碍","精神疾病、心理障碍、心理困惑","心理障碍、精神疾病、心理困惑","心理困惑、心理障碍、精神疾病"],"answer":3},{"id":"S108","type":"single","num":108,"q":"大学生自我意识最突出、最集中的体现是（）。","done":false,"origin":"第一/二轮","kp_id":"C2","options":["交往需要和自我闭锁的矛盾","主观我和客观我的矛盾","理想我和现实我的矛盾","独立与依附的矛盾"],"answer":2},{"id":"S109","type":"single","num":109,"q":"人的性格中理性特征特别鲜明，这种人善于控制自己的情绪，使自己的行为具有明显的理智导向，自制力强，处事谨慎，但容易畏首畏尾，缺少应有的冲动。这种人属于（）。","done":false,"origin":"第一/二轮","kp_id":"X6","options":["理智型","外向型","情绪型","内向型"],"answer":0},{"id":"S110","type":"single","num":110,"q":"情绪调节和情感培养的原则中，（）是指以积极主动的态度而不是消极被动的态度去对待和处理情绪与情感问题。","done":false,"origin":"第一/二轮","kp_id":"C5","options":["建设性原则","疏导性原则","对等性原则","释放性原则"],"answer":0},{"id":"S111","type":"single","num":111,"q":"美国心理学家（）以人际需要为主线提出人际关系的三维理论。","done":false,"origin":"第一/二轮","kp_id":"X12","options":["华生","舒茨","桑代克","斯金纳"],"answer":1},{"id":"S112","type":"single","num":112,"q":"“江山易改，本性难移”表明了人格的（）。","done":false,"origin":"第一/二轮","kp_id":"X6","options":["稳定性","可塑性","整体性","独特性"],"answer":0},{"id":"S113","type":"single","num":113,"q":"个体在有目的的行为活动中，存在着两个或两个以上相反或相互排斥的动机时所产生的一种矛盾心理状态，被称为（）。","done":false,"origin":"第一/二轮","kp_id":"X4","options":["心理挣扎","心理冲突","心理对抗","心理矛盾"],"answer":1},{"id":"S114","type":"single","num":114,"q":"压力表现出来的症状不包括()","done":false,"origin":"第一/二轮","kp_id":"X16","options":["生理症状","社会症状","心理症状","行为症状"],"answer":1},{"id":"S115","type":"single","num":115,"q":"情绪是人际交往中个体的一种（），是个体的社会需要是否获得满足的反映。","done":false,"origin":"第一/二轮","kp_id":"X12","options":["主观体验","社会知觉","社会动机","社会态度"],"answer":0},{"id":"S116","type":"single","num":116,"q":"人在社会中学习是（）的观点。","done":false,"origin":"第一/二轮","kp_id":"X5","options":["布鲁纳","罗杰斯","斯金纳","班杜拉"],"answer":3},{"id":"S117","type":"single","num":117,"q":"心理素质中的“素质”是（ ）。","done":false,"origin":"第三轮","kp_id":"X11","options":["广义上讲","狭义上讲","综合上讲","潜能上讲"],"answer":0},{"id":"S118","type":"single","num":118,"q":"大学生心理健康教育的主要途径是。","done":false,"origin":"第三轮","kp_id":"X11","options":["教集体育","咨询","开设相关课程","个别教育"],"answer":0},{"id":"S119","type":"single","num":119,"q":"人脑对客观现实的反映是。","done":false,"origin":"第三轮","kp_id":"X1","options":["一对一的“镜像”反映","个人的主观反映","人在社会生活实践中积极能动的映像","对客观现实准确无误的反映"],"answer":2},{"id":"S120","type":"single","num":120,"q":"人们在认识自然和改造自然的活动中，所有与有意识地克服困难相联系的决断和坚持等心理活动统称为。","done":false,"origin":"第三轮","kp_id":"X4","options":["认识过程","情感过程","意志过程","知、情、意的过程"],"answer":2},{"id":"S121","type":"single","num":121,"q":"人的心理与生理、精神和身体、机体内外环境是一个完整统一的整体，这一观点被称为。","done":false,"origin":"第三轮","kp_id":"C1","options":["生物、心理、社会医学模式","生物医学模式","心理、社会模式","心理医学模式"],"answer":0},{"id":"S122","type":"single","num":122,"q":"学派认为人的心理问题是后天学习的结果。","done":false,"origin":"第三轮","kp_id":"X1","options":["精神分析","行为理论","人本理论","认知理论"],"answer":1},{"id":"S123","type":"single","num":123,"q":"心理自我不包括。","done":false,"origin":"第三轮","kp_id":"C2","options":["能力","角色","爱好","智慧"],"answer":1},{"id":"S124","type":"single","num":124,"q":"个体从自己的立场和观点出发，对自己目前的实际情况的评价和看法称为。","done":false,"origin":"第三轮","kp_id":"C2","options":["现实自我","投射自我","理想自我","生理自我"],"answer":0},{"id":"S125","type":"single","num":125,"q":"个体要实现的比较完美的一种自我境界或形象称为。","done":false,"origin":"第三轮","kp_id":"C2","options":["现实自我","投射自我","理想自我","生理自我"],"answer":2},{"id":"S126","type":"single","num":126,"q":"一个人具有情绪体验深刻，容易感觉到别人不易觉察的细小事物，具有内倾性等心理特征。我们判断这个人的气质类型时倾向于。","done":false,"origin":"第三轮","kp_id":"X6","options":["多血质","抑郁质","胆汁质","黏液质"],"answer":1},{"id":"S127","type":"single","num":127,"q":"一个人具有直率、热情、动作迅速、情绪体验强烈、具有外倾性等心理特征。我们判断这个人的气质类型倾向于。","done":false,"origin":"第三轮","kp_id":"X6","options":["多血质","抑郁质","胆汁质","黏液质"],"answer":2},{"id":"S128","type":"single","num":128,"q":"德国著名作家歌德失恋后创作《少年维特之烦恼》能最好地说明哪种调节情绪方法。","done":false,"origin":"第三轮","kp_id":"C9","options":["转移调节","延缓调节","宣泄调节","升华调节"],"answer":3},{"id":"S129","type":"single","num":129,"q":"一个人企图摆脱或逃避危险情境而又无能为力时产生的情绪是。","done":false,"origin":"第三轮","kp_id":"C5","options":["恐惧","愤怒","悲伤","羞耻"],"answer":0},{"id":"S130","type":"single","num":130,"q":"是情绪产生的基础。","done":false,"origin":"第三轮","kp_id":"X4","options":["动机","需要","行为","认知"],"answer":1},{"id":"S131","type":"single","num":131,"q":"为了实现预定目标，调控自己心理状态和行为活动的能力是意志。","done":false,"origin":"第三轮","kp_id":"X4","options":["坚毅性","自觉性","自制性","果断性"],"answer":2},{"id":"S132","type":"single","num":132,"q":"老子云：“合抱之木，生于毫末。千层之台，起于累土。千里之行，始于足下。”能够说的是哪种培养良好意志品质的途径。","done":false,"origin":"第三轮","kp_id":"X4","options":["遵循循序渐进","增强挫折承受力","确立适当目标","完善人格"],"answer":3},{"id":"S133","type":"single","num":133,"q":"与意志坚毅性相反的品质有。","done":false,"origin":"第三轮","kp_id":"X4","options":["盲从性","放任性","独断性","顽固性"],"answer":3},{"id":"S134","type":"single","num":134,"q":"把自己所具有的某些特质加到他人身上的心理倾向。","done":false,"origin":"第三轮","kp_id":"X12","options":["第一印象效应","刻板效应","晕轮效应","投射效应"],"answer":3},{"id":"S135","type":"single","num":135,"q":"认为运动员四肢发达、头脑简单，女孩软弱、无主见，南方人精明，北方人厚道。这是","done":false,"origin":"第三轮","kp_id":"X12","options":["第一印象效应","刻板效应","角色固着","投射效应"],"answer":1},{"id":"S136","type":"single","num":136,"q":"在交往中对于可能引起喜怒哀乐或与大家共鸣的事情无动于衷，或“喜怒不形于色”。这是","done":false,"origin":"第三轮","kp_id":"C5","options":["情绪情感反应过于冷漠","情绪情感反应过于强烈","自卑","嫉妒"],"answer":0},{"id":"S137","type":"single","num":137,"q":"表现为过分的自我约束和自制，对人和事死板、不灵活，谨小慎微、顾虑多疑、墨守陈规，也要求别人和自己一样行事。这是","done":false,"origin":"第三轮","kp_id":"X6","options":["癔病型人格","偏执型人格","自恋型人格","强迫型人格"],"answer":3},{"id":"S138","type":"single","num":138,"q":"人与人之间在地理位置上越接近，就越容易形成彼此之间的相互关系，如同宿舍、同班的同学更容易成为朋友。这是人际交往中的。","done":false,"origin":"第三轮","kp_id":"X12","options":["态度相似性","空间临近性","需要的互补性","情感的相悦性"],"answer":1},{"id":"S139","type":"single","num":139,"q":"性幻想是指在某种特定因素的诱导下，“自编”、“自导”、“自演”与异性交往内容有关的联想。性幻想是性冲动的发泄形式之一，属于（ ）生理心理现象。","done":false,"origin":"第三轮","kp_id":"X8","options":["正常","异常","一般","特殊"],"answer":0},{"id":"S140","type":"single","num":140,"q":"手淫又称性自慰，未婚青年通过手淫来满足性冲动，在青春期是比较的想象。","done":false,"origin":"第三轮","kp_id":"X8","options":["常见","异常","一般","特殊"],"answer":0},{"id":"S141","type":"single","num":141,"q":"他们常出没在昏暗的街道、校园的僻静处，当遇到女性时解衣暴露生殖器，或当异性面手淫，从女性的恐慌害怕或惊叫厌恶的反应中获得性欲的满足。这是。","done":false,"origin":"第三轮","kp_id":"X8","options":["恋物癖","暴露癖","窥淫癖","异性癖"],"answer":1},{"id":"S142","type":"single","num":142,"q":"性格是人在（ ）的基础上，在社会实践活动和不同环境熏陶下逐渐形成的比较稳定的心理特征。","done":false,"origin":"第三轮","kp_id":"X6","options":["教育","家庭","先天生理素质","自我意识"],"answer":2},{"id":"S143","type":"single","num":143,"q":"精神分析学派的代表人物是。","done":false,"origin":"第三轮","kp_id":"X1","options":["弗洛伊德","华生","罗杰斯","班杜拉"],"answer":0},{"id":"S144","type":"single","num":144,"q":"认知理论认为，心理障碍产生的根源在于。","done":false,"origin":"第三轮","kp_id":"X1","options":["学习了不良行为","幼年期发生心灵创伤和冲突被压抑于无意识","潜能发展受到阻碍","错误的认识观念"],"answer":3},{"id":"S145","type":"single","num":145,"q":"系统脱敏属于。","done":false,"origin":"第三轮","kp_id":"X7","options":["精神分析疗法","行为疗法","认知疗法","人本主义疗法"],"answer":1},{"id":"S146","type":"single","num":146,"q":"松弛属于。","done":false,"origin":"第三轮","kp_id":"X7","options":["精神分析疗法","行为疗法","认知疗法","人本主义疗法"],"answer":1},{"id":"S147","type":"single","num":147,"q":"来访者中心属于。","done":false,"origin":"第三轮","kp_id":"X7","options":["精神分析疗法","行为疗法","认知疗法","人本主义疗法"],"answer":3},{"id":"S148","type":"single","num":148,"q":"素质教育是把学生视为（ ）。","done":false,"origin":"第三轮","kp_id":"X11","options":["接受知识的容器","有无限发展空间的个体","学习的主体","被动的个体"],"answer":2},{"id":"S149","type":"single","num":149,"q":"从生物学角度来认识疾病与健康及其对策的模式被称为。","done":false,"origin":"第三轮","kp_id":"C1","options":["生物学模式","医学模式","社会学模式","生物医学模式"],"answer":3},{"id":"S150","type":"single","num":150,"q":"是人类所特有的心理活动，是人心理发展的重要标志之一。","done":false,"origin":"第三轮","kp_id":"C2","options":["自我意识","感知觉","注意","记忆"],"answer":0},{"id":"S151","type":"single","num":151,"q":"一个人具有安静、稳定、情绪不外露、善于忍耐、反映缓慢、注意稳定等心理特征。我们判断这个人的气质类型时倾向于。","done":false,"origin":"第三轮","kp_id":"X2","options":["多血质","抑郁质","胆汁质","黏液质"],"answer":3},{"id":"S152","type":"single","num":152,"q":"对行动的目的、意义的社会性有充分认识，受正确的信念和世界观的指导，并自觉使自己的行动服从于目标和要求的能力是意志","done":false,"origin":"第三轮","kp_id":"X4","options":["坚毅性","自觉性","自制性","果断性"],"answer":1},{"id":"S153","type":"single","num":153,"q":"学习是复杂的心理过程，也是一项艰苦的劳动，因此学习必须遵循规律。","done":false,"origin":"第三轮","kp_id":"X1","options":["学习","主观","人的心理活动","客观"],"answer":2},{"id":"S154","type":"single","num":154,"q":"两个素不相识的人第一次接触，彼此会根据一个人的外貌、表情、姿态、谈吐、衣着等作出一个初步的评价，形成某种印象。这是。","done":false,"origin":"第三轮","kp_id":"C3","options":["第一印象效应","刻板效应","晕轮效应","投射效应"],"answer":0},{"id":"S155","type":"single","num":155,"q":"择业心理咨询的目标是。","done":false,"origin":"第三轮","kp_id":"X10","options":["物尽所需、各得其用","人尽其才、各得其所","依社会之需，打造自我","依自我所需，适应社会"],"answer":1},{"id":"S156","type":"single","num":156,"q":"精神分析理论认为，心理障碍产生的根源在于。","done":false,"origin":"第三轮","kp_id":"X1","options":["学习了不良行为","幼年期发生的心灵创伤和冲突被压抑于无意识","潜能发展受到阻碍","错误的认识观念"],"answer":1},{"id":"S157","type":"single","num":157,"q":"宣泄疗法属于。","done":false,"origin":"第三轮","kp_id":"X7","options":["精神分析疗法","行为疗法","认知疗法","人本主义疗法"],"answer":0},{"id":"S158","type":"single","num":158,"q":"同一客观事物不同情绪状态下会产生不同的感觉与体验，这说明人把外界客观事物反映到头脑中来时，总是。","done":false,"origin":"第三轮","kp_id":"X1","options":["伴随着主观能动性","伴随着客观性","伴随着个人对一个事物的看法：","伴随着随意性"],"answer":0},{"id":"S159","type":"single","num":159,"q":"学派认为人的心理问题是由于对问题不良认识的看法和解释所决定的。","done":false,"origin":"第三轮","kp_id":"X1","options":["精神分析","行为理论","人本理论","认知理论"],"answer":2},{"id":"S160","type":"single","num":160,"q":"与个体的生理基础联系最密切的是。","done":false,"origin":"第三轮","kp_id":"X6","options":["性格","价值观","气质","理想"],"answer":2},{"id":"S161","type":"single","num":161,"q":"决定情绪的性质。","done":false,"origin":"第三轮","kp_id":"C5","options":["行为","认知","动机","需要"],"answer":1},{"id":"S162","type":"single","num":162,"q":"对于具备一定智商的大学生来讲，学习兴趣、学习动机、情绪、态度、意志、个性等对学习更具有影响力，这是（ ）对学习起到的动力、强化、调节等方面的作用。","done":false,"origin":"第三轮","kp_id":"C6","options":["智力因素","主观因素","客观因素","非智力因素"],"answer":3},{"id":"S163","type":"single","num":163,"q":"在交往中不分场合、不分情境、不分对象、不顾轻重恣意纵情的现象。这是。","done":false,"origin":"第三轮","kp_id":"C5","options":["情绪情感反应过于冷漠","情绪情感反应过于强烈","自卑","嫉妒"],"answer":1},{"id":"S164","type":"single","num":164,"q":"个人因受到群众压力或群体影响而在知觉、判断、动作等方面做出与众人趋向一致的行为。这是恋爱中的.","done":false,"origin":"第三轮","kp_id":"X12","options":["空虚心理","从众心理","功利心理","盲目心理"],"answer":1},{"id":"S165","type":"single","num":165,"q":"性格是人在先天生理素质的基础上，在社会实践活动和不同环境熏陶下逐渐形成的（ ）心理特征。","done":false,"origin":"第三轮","kp_id":"X6","options":["不稳定的","稳定的","比较不稳定的","比较稳定的"],"answer":3},{"id":"S166","type":"single","num":166,"q":"行为理论认为，心理障碍产生的根源在于。","done":false,"origin":"第三轮","kp_id":"X1","options":["学习了不良行为","幼年期发生的心灵创伤和冲突被压抑于无意识","潜能发展受到阻碍","错误的认识观念"],"answer":0},{"id":"S167","type":"single","num":167,"q":"快速暴露属于。","done":false,"origin":"第三轮","kp_id":"X7","options":["精神分析疗法","行为疗法","认知疗法","人本主义疗法"],"answer":1},{"id":"S168","type":"single","num":168,"q":"素质教育是。","done":false,"origin":"第三轮","kp_id":"X11","options":["面向每一个学生个体的个别教育","面向部分学生开展的全面教育","面向特殊人才进行的潜能开发","面向全体学生的全面教育"],"answer":3},{"id":"S169","type":"single","num":169,"q":"学派认为心理问题的成因是由童年的经历和创伤引起的。","done":false,"origin":"第三轮","kp_id":"X1","options":["精神分析","行为理论","人本理论","认知理论"],"answer":0},{"id":"S170","type":"single","num":170,"q":"所谓“江山易改，本性难移”，指的是气质的。","done":false,"origin":"第三轮","kp_id":"X6","options":["恒定性","可变性","稳定性","天赋性"],"answer":2},{"id":"S171","type":"single","num":171,"q":"1963年冬，英雄欧阳海为挽救满载乘客的列车，舍身将驮军炮的惊马推出铁轨，当时他的情绪状态主要是。","done":false,"origin":"第三轮","kp_id":"C5","options":["激情","应激","心境","平静"],"answer":1},{"id":"S172","type":"single","num":172,"q":"在选择目标、采取决定和执行决定过程中，善于明辨是非，深思熟虑后迅速决策或及时调整决策以应变的能力是意志。","done":false,"origin":"第三轮","kp_id":"X4","options":["坚毅性","自觉性","自制性","果断性"],"answer":3},{"id":"S173","type":"single","num":173,"q":"与意志自觉性相反的品质是。","done":false,"origin":"第三轮","kp_id":"X4","options":["任性","盲从性","懦弱","顽固性"],"answer":1},{"id":"S174","type":"single","num":174,"q":"在理想信念、价值观、人生态度以及兴趣爱好等方面相似，就会引起情感上的共鸣和行为上的同步，形成强烈的人际吸引。这是","done":false,"origin":"第三轮","kp_id":"X12","options":["态度相似性","空间临近性","需要的互补性","情感的相悦性"],"answer":0},{"id":"S175","type":"single","num":175,"q":"马克思说：“在我看来，真心的爱情是表现在恋人对他的偶像采取含蓄、谦慕甚至羞涩的态度，而绝不是表现在随意流露热情和过早的亲昵。”这是指大学生在恋爱中的。","done":false,"origin":"第三轮","kp_id":"C7","options":["恋爱动机","择偶标准","表达方式","恋爱关系"],"answer":2},{"id":"S176","type":"single","num":176,"q":"下列哪些行为属于心理健康的范围（ ）","done":false,"origin":"第三轮","kp_id":"C1","options":["能极力满足个人的需要","对自己有过高的评价","为维持自己的心理平衡，极力宣泄自己的情绪","有充分的自我安全感"],"answer":3},{"id":"S177","type":"single","num":177,"q":"对于相貌美的标准，人们通常有大体一致的看法，但是也存在各种差异。而在我们的周围经常流行这样一句话“情人眼里出西施”，那么这个是说明人们在对相貌的看法中存在（ ）差异。","done":false,"origin":"第三轮","kp_id":"C3","options":["文化","个人","关系","时代"],"answer":2},{"id":"S178","type":"single","num":178,"q":"个体在估计事件后果时总认为负面后果只会出现在其他人身上，自己则不会有事，这种现象是（ ）","done":false,"origin":"第三轮","kp_id":"X12","options":["自我防御机制","理想化偏见","自利性归因","自我效能感"],"answer":1},{"id":"S179","type":"single","num":179,"q":"下列哪种心理属于健康心理（ ）","done":false,"origin":"第三轮","kp_id":"C1","options":["抑郁情绪","不愿与人交往","经常感觉自己无能","遇到困难时，能积极克服困难"],"answer":3},{"id":"S180","type":"single","num":180,"q":"心理健康在社会交往中可表现为（ ）","done":false,"origin":"第三轮","kp_id":"C1","options":["经常与素不相识的人十分热情地交谈.表现为十分兴奋的状态","对同事、好友无缘无故地表现为冷漠.漠不关心","有自己喜欢与不喜欢的人","接触异性时经常表现为紧张的情绪"],"answer":2},{"id":"S181","type":"single","num":181,"q":"从创伤刺激中恢复到往常水平的能力称为（ ）","done":false,"origin":"第三轮","kp_id":"X6","options":["心理活动的耐受力","心理活动的稳定性","心理康复能力","环境适应能力"],"answer":2},{"id":"S182","type":"single","num":182,"q":"有的人白天工作效率高，有的人夜晚工作效率高，这是指（ ）","done":false,"origin":"第三轮","kp_id":"X1","options":["人的心理活动的周期节律性","环境适应力","心理自控能力","社交能力"],"answer":0},{"id":"S183","type":"single","num":183,"q":"心理健康表现心理的耐受力方面为（ ）","done":false,"origin":"第三轮","kp_id":"C1","options":["过去的痛苦的体验经常浮现在自己的脑海里，但不影响日常的工作和生活","遇到困难，能够忍受","把克服困难当成一种乐趣，而勇敢地面对生活的挫折","对于同事外人的议论并不在意"],"answer":2},{"id":"S184","type":"single","num":184,"q":"下列行为哪一项属于心理健康的范围（ ）","done":false,"origin":"第三轮","kp_id":"C1","options":["见人都热情相待","见什么人说什么话","经常努力工作","经常保持乐观的心态"],"answer":3},{"id":"S185","type":"single","num":185,"q":"当某一固定的观念在脑子里反复出现时，这些观念是患者不愿想的而且伴有被迫感觉痛苦感觉，我们称之为（ ）","done":false,"origin":"第三轮","kp_id":"X2","options":["强制思维","强迫观念","妄想","虚构"],"answer":1},{"id":"S186","type":"single","num":186,"q":"吃不着的葡萄是酸的，得不到的东西是不好的，这种心理防卫方法，称为（ ）","done":false,"origin":"第三轮","kp_id":"C9","options":["否认作用","合理化作用","投射作用","幻想作用"],"answer":1},{"id":"S187","type":"single","num":187,"q":"大学生心理健康日5.25的谐音是（ ）","done":false,"origin":"第三轮","kp_id":"X11","options":["我爱我","我是我","我要我"],"answer":0},{"id":"S188","type":"single","num":188,"q":"由于缺乏准备，不能驾驭或摆脱某种可怕或危险情景时所表现的情绪体验是（ ）","done":false,"origin":"第三轮","kp_id":"C5","options":["快乐","悲哀","愤怒","恐惧"],"answer":3},{"id":"S189","type":"single","num":189,"q":"关于自卑感以下哪种说法是错误的（ ）","done":false,"origin":"第三轮","kp_id":"X13","options":["自卑的人热衷于与人比较，而对自己的期待却很低","自卑的人往往对自己缺乏客观、清醒的认识，无法悦纳自己","自卑的人容易产生自我怀疑和自我否定","对成败进行正确的归因是处理自卑问题的方法之一"],"answer":0},{"id":"S190","type":"single","num":190,"q":"交往双方能否成为知己，关键在于各自能否（ ）","done":false,"origin":"第三轮","kp_id":"X12","options":["改善交往情境","向对方施以恩惠","增加交往频率","向对方作自我表露"],"answer":3},{"id":"S191","type":"single","num":191,"q":"以下不利于睡眠的是（ ）","done":false,"origin":"第三轮","kp_id":"X9","options":["睡房较暗","定时运动","每晚定时上床睡觉","临睡前运动"],"answer":3},{"id":"S192","type":"single","num":192,"q":"按照心理学的观点，大部分心理问题来源于（ ）","done":false,"origin":"第三轮","kp_id":"X1","options":["家庭内部","社会环境","人际关系的处理","自身的内部冲突"],"answer":3},{"id":"S193","type":"single","num":193,"q":"下列哪些陈述不符合青少年的心理特点？（ ）","done":false,"origin":"第三轮","kp_id":"C1","options":["精力旺盛","感情丰富","渴望独立","认识能力高，看问题全面"],"answer":3},{"id":"S194","type":"single","num":194,"q":"在记忆过程中，与保存有关的主要影响因素为（ ）","done":false,"origin":"第三轮","kp_id":"X2","options":["注意力不集中","脑部器质性疾病","情绪因素","思维障碍"],"answer":1},{"id":"S195","type":"single","num":195,"q":"“悲喜交加”，“百感交集”是人的情绪和情感的（ ）的表现。","done":false,"origin":"第三轮","kp_id":"C5","options":["复杂性和矛盾性","稳定性","可变性","生理性"],"answer":0},{"id":"S196","type":"single","num":196,"q":"强迫观念指的是（ ）","done":false,"origin":"第三轮","kp_id":"C10","options":["在意识中占主导地位的错误观念","外部强加于自己的错误观念","头脑中反复出现，但又难以摆脱的固定观念","在病理基础上产生的歪曲信念"],"answer":2},{"id":"S197","type":"single","num":197,"q":"当人的愿望受到挫折后，通过想象自己达到了目的或获得了成就的方式属于心理防御机制的哪一种表现？（ ）","done":false,"origin":"第三轮","kp_id":"C9","options":["补偿","分离","幻想","升华"],"answer":2},{"id":"S198","type":"single","num":198,"q":"一个人总是反复检查是否锁了门或不停的洗手，这属于下面哪一种心理障碍（ ）","done":false,"origin":"第三轮","kp_id":"C10","options":["恐怖症","一般性焦虑障碍","抑郁症","强迫症"],"answer":3},{"id":"S199","type":"single","num":199,"q":"当你身边大多数人选择某种东西时，你常不自觉的做出相同的行为，这一心理现象称作（ ）","done":false,"origin":"第三轮","kp_id":"X12","options":["刻板印象","社会吸引","从众","服从"],"answer":2},{"id":"S200","type":"single","num":200,"q":"心理咨询的基本原则是（ ）","done":false,"origin":"第三轮","kp_id":"X7","options":["替来访者做决定","有条件的尊重来访者","为来访者保密","对来访者的行为作道德判断"],"answer":2},{"id":"S201","type":"single","num":201,"q":"不是少年期自我意识发展的特点是（ ）","done":false,"origin":"第三轮","kp_id":"C2","options":["“成人感”出现","独立性增强","评价能力提高","身体发育快"],"answer":3},{"id":"S202","type":"single","num":202,"q":"当你进入一个黑暗的房间时，开始感觉眼前一片漆黑，但过一段时间后，你便可以看见周围的一切，这叫什么心理现象？（ ）","done":false,"origin":"第三轮","kp_id":"X2","options":["明适应","暗适应","色弱","视觉后像"],"answer":1},{"id":"S203","type":"single","num":203,"q":"你认为“大一综合征”（即大一学生产生的空虚，焦虑，失眠等症状）下列不是产生诱因的是（ ）","done":false,"origin":"第三轮","kp_id":"C1","options":["理想与现实的落差","对新环境的适应力弱","优势地位的丧失","生活过度挥霍而产生罪恶感"],"answer":3},{"id":"S204","type":"single","num":204,"q":"“富贵不能淫，贫贱不能移，威武不能屈”这表明了一个人意志品质的（ ）","done":false,"origin":"第三轮","kp_id":"X4","options":["自觉性","果断性","自制性","坚持性"],"answer":3},{"id":"S205","type":"single","num":205,"q":"考试焦虑主要属于（ ）方面的问题。","done":false,"origin":"第三轮","kp_id":"C6","options":["情绪","气质","性格","行为"],"answer":0},{"id":"S206","type":"single","num":206,"q":"设身处地的，像体验自己的精神世界那样体验他人精神世界的态度和能力的技术是（ ）。","done":false,"origin":"第三轮","kp_id":"X7","options":["真诚","尊重","接纳","同感"],"answer":3},{"id":"S207","type":"single","num":207,"q":"在下列影响人际关系相似性的因素中，对人际关系影响最大的是（ ）","done":false,"origin":"第三轮","kp_id":"X12","options":["兴趣","性格","知识水准","价值观念"],"answer":3},{"id":"S208","type":"single","num":208,"q":"“砍头不要紧，只要主义真，杀了我一个，自有后来人。”诗句中所表现出的高尚情操是（ ）","done":false,"origin":"第三轮","kp_id":"C5","options":["美感","理智感","道德感","激情"],"answer":2},{"id":"S209","type":"single","num":209,"q":"易受外界的影响而出现情绪波动，或极度高兴或伤心流泪，这一情绪表现叫（ ）","done":false,"origin":"第三轮","kp_id":"C5","options":["焦虑","恐惧","情感脆弱","情绪低落"],"answer":2},{"id":"S210","type":"single","num":210,"q":"关于影响人际吸引的因素哪一个是错误的？（ ）","done":false,"origin":"第三轮","kp_id":"X12","options":["接近性","相似性","外貌","自尊"],"answer":3},{"id":"S211","type":"single","num":211,"q":"如果双方在冲突中作出让步，这种调适方式叫（ ）","done":false,"origin":"第三轮","kp_id":"X12","options":["和解","妥协","容忍","调解"],"answer":1,"note":"原题库答案为“和解”；按课本，“双方作出让步”应称为“妥协”，已更正。"},{"id":"S212","type":"single","num":212,"q":"利他主义的表现（ ）","done":false,"origin":"第三轮","kp_id":"X12","options":["人不为我，我不为人","人为财死","辛苦我一个，幸福十万家","逃避责任"],"answer":2},{"id":"S213","type":"single","num":213,"q":"下列不是情绪健康的主要标志的是（ ）","done":false,"origin":"第三轮","kp_id":"C5","options":["情绪稳定","情绪愉快","经常开心","喜乐无常"],"answer":3},{"id":"S214","type":"single","num":214,"q":"通过接受各种科学的心理锻炼以解决自己在认知，情感，人格，社交等方面的心理问题的活动是（ ）","done":false,"origin":"第三轮","kp_id":"X11","options":["心理训练","心理教育","心理服务","心理补偿"],"answer":0},{"id":"S215","type":"single","num":215,"q":"本来是别人做过的事，回忆成自己做过的事，这属于（ ）","done":false,"origin":"第三轮","kp_id":"X2","options":["错构","虚构","错觉","记忆减退"],"answer":0},{"id":"S216","type":"single","num":216,"q":"长时记忆是指存储时间为多少以上的记忆（ ）","done":false,"origin":"第三轮","kp_id":"X2","options":["几秒钟","一分钟","数分钟","数小时"],"answer":1},{"id":"S217","type":"single","num":217,"q":"气质类型（ ）","done":false,"origin":"第三轮","kp_id":"X6","options":["有好好坏","都是好的","都是坏的","无好坏之分"],"answer":3},{"id":"S218","type":"single","num":218,"q":"有的学生在上课时讲小话．做小动作，这是（ ）","done":false,"origin":"第三轮","kp_id":"X2","options":["注意的转移","注意的分配","注意的分散","注意的起伏"],"answer":2},{"id":"S219","type":"single","num":219,"q":"当你在电影画报上看到某演员的形象时，觉得很熟悉，而且能够确知他曾饰演过某个角色，这种现象属于（ ）","done":false,"origin":"第三轮","kp_id":"X2","options":["识记","保持","再认","回忆"],"answer":2},{"id":"S220","type":"single","num":220,"q":"人们遭遇不良情绪时，正确的处理方式为（ ）","done":false,"origin":"第三轮","kp_id":"C5","options":["喝酒","吃大量的东西","压抑负性的情绪","和朋友倾诉"],"answer":3},{"id":"S221","type":"single","num":221,"q":"成语“杯弓蛇影”是心理学中的什么现象（ ）","done":false,"origin":"第三轮","kp_id":"X2","options":["功能固着","幻觉","思维定势","错觉"],"answer":3},{"id":"S222","type":"single","num":222,"q":"弗洛伊德认为人格中最根本的动力是（ ）","done":false,"origin":"第三轮","kp_id":"X6","options":["自我","本我","想象我","超我"],"answer":1},{"id":"S223","type":"single","num":223,"q":"“仁者见仁，智者见智”是（ ）防御机制的表现。","done":false,"origin":"第三轮","kp_id":"C9","options":["退化","投射","固着","反向作用"],"answer":1},{"id":"S224","type":"single","num":224,"q":"因情绪冲动不能直接发泄到这个对象上，会转向发泄另一个对象，这被称为（ ）。","done":false,"origin":"第三轮","kp_id":"C9","options":["置换","投射","抵消","退行"],"answer":0},{"id":"S225","type":"single","num":225,"q":"个体在心理活动的强度．速度．灵活性和指向性方面的稳定的动力特征是（ ）","done":false,"origin":"第三轮","kp_id":"X6","options":["气质","性格","人格","能力"],"answer":0,"note":"原题库答案为“性格”；该定义是“气质”，已按课本更正。"},{"id":"S226","type":"single","num":226,"q":"个体对现实的稳定态度与习惯化了的行为方式是（ ）","done":false,"origin":"第三轮","kp_id":"X6","options":["人格","性格","能力","气质"],"answer":1,"note":"原题库答案为“能力”；该定义是“性格”，已按课本更正。"},{"id":"S227","type":"single","num":227,"q":"个体潜意识地阻止有关自己痛苦的事实进入意识，这种自我防御机制是（ ）","done":false,"origin":"第三轮","kp_id":"C9","options":["压抑","否认","自居作用","投射作用"],"answer":0},{"id":"S228","type":"single","num":228,"q":"巴甫洛夫在铃声一唾液分泌实验中提出（ ）的概念。","done":false,"origin":"第三轮","kp_id":"X5","options":["强化","条件反射","联想","模仿"],"answer":1},{"id":"S229","type":"single","num":229,"q":"精神疾病中自杀最多的疾病是（ ）","done":false,"origin":"第三轮","kp_id":"C10","options":["神经衰弱","抑郁症","精神分裂症","强迫症"],"answer":1},{"id":"S230","type":"single","num":230,"q":"病人感到周围环境变得灰蒙蒙一片，没有生气，似乎隔着一层膜，这种症状最可能为（ ）","done":false,"origin":"第三轮","kp_id":"C10","options":["幻觉","非真实感","交替人格","双重人格"],"answer":1},{"id":"S231","type":"single","num":231,"q":"正常遗忘的规律为（ ）","done":false,"origin":"第三轮","kp_id":"X2","options":["遗忘的发展总是由近事遗忘逐渐发展为远事遗忘","遗忘的发展总是由远事遗忘逐渐发展为近事遗忘","近事遗忘和远事遗忘同时受损","近事及远事都不易回忆"],"answer":0},{"id":"S232","type":"single","num":232,"q":"自杀是个体的一种带有什么的冲动行为？（ ）","done":false,"origin":"第三轮","kp_id":"C2","options":["自我毁灭性","自我调节性","社会性偏差","动机"],"answer":0},{"id":"S233","type":"single","num":233,"q":"睡眠规律的形成与下列哪项的关系最为密切？（ ）","done":false,"origin":"第三轮","kp_id":"X9","options":["体温","身体健康程度","人体生物钟","性别"],"answer":2},{"id":"S234","type":"single","num":234,"q":"因为第二天上午的一场重要考试，小明失眠了。这是一种因什么而导致的睡眠障碍？（ ）","done":false,"origin":"第三轮","kp_id":"X9","options":["错误认知","不良睡眠习惯","生活应激","内心冲突"],"answer":2},{"id":"S235","type":"single","num":235,"q":"从心理学角度，人格和以下哪项的内涵出入最大（ ）？","done":false,"origin":"第三轮","kp_id":"X1","options":["气质","性格","人品","个性"],"answer":2},{"id":"S236","type":"single","num":236,"q":"下列说法错误的是（ ）","done":false,"origin":"第三轮","kp_id":"X12","options":["人格受遗传因素的影响小于环境因素","个人的价值观或信念受遗传的影响非常大","个人的体态.容貌，也会影响个性形成和发展","个体神经系统的特性不同会影响个性的形成和发展"],"answer":1},{"id":"S237","type":"single","num":237,"q":"气质类型为多血质的，高级神经活动类型为（ ）","done":false,"origin":"第三轮","kp_id":"X6","options":["活泼型","安静型","兴奋型","抑制型"],"answer":0},{"id":"S238","type":"single","num":238,"q":"酒精在体内的主要代谢部位是（ ）","done":false,"origin":"第三轮","kp_id":"X9","options":["肝脏","肾脏","脾脏","胃肠道"],"answer":0},{"id":"S239","type":"single","num":239,"q":"下列不属于阿片类物质的是（ ）","done":false,"origin":"第三轮","kp_id":"X9","options":["海洛因","吗啡","苯丙胺","美沙酮"],"answer":2},{"id":"S240","type":"single","num":240,"q":"喜．怒．悲．恐等基本情绪是（ ）","done":false,"origin":"第三轮","kp_id":"C5","options":["后天学习得来的","与生俱来的","不同动物不同","不同人种不同"],"answer":1},{"id":"S241","type":"single","num":241,"q":"个性心理特征不包括（ ）","done":false,"origin":"第三轮","kp_id":"X1","options":["情绪","气质","性格","能力"],"answer":0},{"id":"M1","type":"multi","num":1,"q":"按照咨询人数，可以将心理咨询分为（）","done":false,"origin":"第一/二轮","kp_id":"X7","options":["网络咨询","电话咨询","团体咨询","个体咨询"],"answer":[2,3]},{"id":"M2","type":"multi","num":2,"q":"压力一般管理策略包括()","done":false,"origin":"第一/二轮","kp_id":"X16","options":["防范性自我管理","更新性自我管理","情境性自我管理","自律性自我管理"],"answer":[0,1,2]},{"id":"M3","type":"multi","num":3,"q":"自我的主要来源是（）。","done":false,"origin":"第一/二轮","kp_id":"C2","options":["自我观察","社会比较","反射性评价","他人的反馈"],"answer":[1,2,3]},{"id":"M4","type":"multi","num":4,"q":"压力源广泛地存在于我们的生活之中。可以划分为()","done":false,"origin":"第一/二轮","kp_id":"X16","options":["心理性压力源","社会性压力源","文化性压力源","躯体性压力源"],"answer":[0,1,2,3]},{"id":"M5","type":"multi","num":5,"q":"如何调节不良就业心理()","done":false,"origin":"第一/二轮","kp_id":"X10","options":["主动找师长求教","正确看待挫折与失败","学会正确的评价自我","学会调节情绪"],"answer":[0,1,2,3]},{"id":"M6","type":"multi","num":6,"q":"大学生如何培养职业能力()","done":false,"origin":"第一/二轮","kp_id":"X10","options":["通过专业知识的学习","通过加强社会实践","通过加强人际关系培养","通过通识知识的学习"],"answer":[0,1,3]},{"id":"M7","type":"multi","num":7,"q":"影响人格形成的因素包括（）。","done":false,"origin":"第一/二轮","kp_id":"C4","options":["遗传","家庭教养环境","社会文化","学校教育"],"answer":[0,1,2,3]},{"id":"M8","type":"multi","num":8,"q":"情绪的功能包括（）。","done":false,"origin":"第一/二轮","kp_id":"X4","options":["适应功能","动机功能","组织功能","信号功能"],"answer":[0,1,2,3]},{"id":"M9","type":"multi","num":9,"q":"大学生学习的特点包括（）。","done":false,"origin":"第一/二轮","kp_id":"X13","options":["学习内容的选择性与专业性","学习目的的单一性与局限性","学习方式的广泛性与多样性","学习过程的独立性与自主性"],"answer":[0,2,3]},{"id":"M10","type":"multi","num":10,"q":"大学生自我发展过程中常见的几个问题有（）。","done":false,"origin":"第一/二轮","kp_id":"C2","options":["自我中心","过度自卑","苛求完美","过度自信"],"answer":[0,1,2,3]},{"id":"M11","type":"multi","num":11,"q":"职业生涯规划按实质可以分为哪几个部分()","done":false,"origin":"第一/二轮","kp_id":"X10","options":["全职业生涯","外职业生涯","内职业生涯","总职业生涯"],"answer":[1,2]},{"id":"M12","type":"multi","num":12,"q":"大学生常见的就业心理问题有哪些()","done":false,"origin":"第一/二轮","kp_id":"X10","options":["自卑心理","依赖心理","求成心理","怕苦心理"],"answer":[0,1,2,3]},{"id":"M13","type":"multi","num":13,"q":"具有内倾性的气质类型有（）。","done":false,"origin":"第一/二轮","kp_id":"X6","options":["多血质","胆汁质","粘液质","抑郁质"],"answer":[2,3]},{"id":"M14","type":"multi","num":14,"q":"大学生学习意识是在中学生学习意识增强的基础上发展过来的，具有更强的（）。","done":false,"origin":"第一/二轮","kp_id":"X13","options":["学习可控性","学习独立性","学习自主性","学习多样性"],"answer":[0,1,2]},{"id":"M15","type":"multi","num":15,"q":"挫折的心理反应包括()","done":false,"origin":"第一/二轮","kp_id":"X3","options":["盘算问题解决","逃避退缩","寻觅支持","攻击焦虑"],"answer":[0,2,3]},{"id":"M16","type":"multi","num":16,"q":"大学生常见的不良情绪有（）。","done":false,"origin":"第一/二轮","kp_id":"C5","options":["恐惧","抑郁","焦虑","冷漠"],"answer":[1,2,3]},{"id":"M17","type":"multi","num":17,"q":"()属于引发大学生自身心理危机的因素。","done":false,"origin":"第一/二轮","kp_id":"C11","options":["家庭变故","学业挫折","不适应学校环境","失恋"],"answer":[0,1,2,3]},{"id":"M18","type":"multi","num":18,"q":"自我认识包括以下哪些方面（）。","done":false,"origin":"第一/二轮","kp_id":"C2","options":["社会自我","生理自我","心理自我","综合自我"],"answer":[0,1,2]},{"id":"M19","type":"multi","num":19,"q":"大学生职业生涯规划主要涵盖以下哪个方面的内容()","done":false,"origin":"第一/二轮","kp_id":"X10","options":["外部环境分析","确定目标","制定目标实施方案","自我探索"],"answer":[0,1,2,3]},{"id":"M20","type":"multi","num":20,"q":"正确地评价自我有哪些方法()","done":false,"origin":"第一/二轮","kp_id":"C2","options":["实践法","试错法","比较法","评价法"],"answer":[0,2,3]},{"id":"M21","type":"multi","num":21,"q":"根据危机的来源将危机分为三类为()。","done":false,"origin":"第一/二轮","kp_id":"C11","options":["存在性危机","暂时性危机","境遇性危机","成长性危机"],"answer":[0,2,3]},{"id":"M22","type":"multi","num":22,"q":"自我意识的统一有哪些类型（）。","done":false,"origin":"第一/二轮","kp_id":"C2","options":["难以统一-自我矛盾-自我萎缩","拒绝统一自我放弃","消极的统一-自我否定与扩张","积极的统一-自我肯定"],"answer":[0,2,3]},{"id":"M23","type":"multi","num":23,"q":"自我的维度有（）。","done":false,"origin":"第一/二轮","kp_id":"C2","options":["自我认识","自我感受","自我控制","自我体验"],"answer":[0,2,3]},{"id":"M24","type":"multi","num":24,"q":"古希腊著名医生希波克拉底对气质类型划分为（）。","done":false,"origin":"第一/二轮","kp_id":"X6","options":["抑郁质","胆汁质","粘液质","多血质"],"answer":[0,1,2,3]},{"id":"M25","type":"multi","num":25,"q":"情绪具有三个方面的基本功能，分别是（）、（）和自我防御功能。","done":false,"origin":"第一/二轮","kp_id":"C5","options":["信号功能","社会适应的功能","表征功能","调节功能"],"answer":[0,1]},{"id":"M26","type":"multi","num":26,"q":"情商包含了（）方面的品质。","done":false,"origin":"第一/二轮","kp_id":"C5","options":["情绪","情感","意志","耐受挫折"],"answer":[0,1,2,3]},{"id":"M27","type":"multi","num":27,"q":"拥有（）情绪特征的人，往往不能与他人正常相处，难沟通、易疏远。","done":false,"origin":"第一/二轮","kp_id":"X13","options":["自卑","情绪压抑","热情","爱发怒"],"answer":[0,1,3]},{"id":"M28","type":"multi","num":28,"q":"心理学家常用“急风暴雨”来形容大学生情绪（）的特点。","done":false,"origin":"第一/二轮","kp_id":"X1","options":["丰富性和复杂性","冲动性和爆发性","两极性","掩饰性"],"answer":[1,2,3]},{"id":"M29","type":"multi","num":29,"q":"MBTI全称Myers-BriggsTypeIndicator,是一种()的性格评估工具。","done":false,"origin":"第一/二轮","kp_id":"X6","options":["迫选型","自我报告式","回答问题式","自选型"],"answer":[0,1]},{"id":"M30","type":"multi","num":30,"q":"自我概念是指个人关于（）的认识和观念？","done":false,"origin":"第一/二轮","kp_id":"C2","options":["自己和亲人关系","自己与世界关系","自己与他人关系","自身"],"answer":[1,2,3]},{"id":"M31","type":"multi","num":31,"q":"缓解压力常见的错误方法()","done":false,"origin":"第一/二轮","kp_id":"X16","options":["睡觉购物","饮酒抽烟","依赖药物","旅游放松"],"answer":[1,2]},{"id":"M32","type":"multi","num":32,"q":"弗洛姆在《爱的艺术》一书中认为，爱必须满足四大条件，以下属于这四大条件的是（ ）。","done":false,"origin":"第一/二轮","kp_id":"X15","options":["信仰","尊重","克服自恋","相互了解"],"answer":[1,3],"note":"原题“不属于”疑为“属于”，已按答案与课本改正。"},{"id":"M33","type":"multi","num":33,"q":"大学生健全人格包括（）。","done":false,"origin":"第一/二轮","kp_id":"X12","options":["人际关系和谐","能够发挥自己的潜能","自我悦纳，接纳他人","独立自尊"],"answer":[0,1,2,3]},{"id":"M34","type":"multi","num":34,"q":"当一个人爱上另一个人，通过表白或者暗示让对方知道，且对方不接受的感情，被称为（）。","done":false,"origin":"第一/二轮","kp_id":"C7","options":["单相思","单恋","恋爱关系","暗恋"],"answer":[0,1]},{"id":"M35","type":"multi","num":35,"q":"对大学生而言，常见的情绪问题为（）。","done":false,"origin":"第一/二轮","kp_id":"C5","options":["焦虑","恐惧","抑郁","悲伤"],"answer":[0,2]},{"id":"M36","type":"multi","num":36,"q":"盲目从众的表现是（）。","done":false,"origin":"第一/二轮","kp_id":"X12","options":["随大流走","一概服从多数","缺乏分析","不做独立思考"],"answer":[0,1,2,3]},{"id":"M37","type":"multi","num":37,"q":"学习动机可以分为以下哪种类型（）。","done":false,"origin":"第一/二轮","kp_id":"C6","options":["远景性学习动机与近景性动机","内部动机和外部动机","主观动机和客观动机","个人动机和社会动机"],"answer":[0,1]},{"id":"M38","type":"multi","num":38,"q":"乔韩窗口理论把自我的认知划分为（）领域。","done":false,"origin":"第一/二轮","kp_id":"C2","options":["秘密的领域","未知的领域","盲目的领域","公开的领域"],"answer":[0,1,2,3]},{"id":"M39","type":"multi","num":39,"q":"男女两性对性的情感态度有很大差别，男性更喜欢（）","done":false,"origin":"第一/二轮","kp_id":"X8","options":["征服、住宅的性幻想","驯服、顺从的性幻想","视觉刺激","浪漫的语言"],"answer":[0,2]},{"id":"M40","type":"multi","num":40,"q":"弗洛伊德的自我理论把自我分为（）。","done":false,"origin":"第一/二轮","kp_id":"X6","options":["他我","自我","超我","本我"],"answer":[1,2,3]},{"id":"M41","type":"multi","num":41,"q":"詹姆斯的自我理论把自我分为（）。","done":false,"origin":"第一/二轮","kp_id":"C2","options":["主体我","客体我","客观我","主观我"],"answer":[0,1]},{"id":"M42","type":"multi","num":42,"q":"挫折防卫的心理机制中需要注意适度运用的有()","done":false,"origin":"第一/二轮","kp_id":"X2","options":["替代性防卫机制","攻击性防卫机制","逃避性防卫机制","自恋心理防卫机制"],"answer":[0,2]},{"id":"M43","type":"multi","num":43,"q":"具有外倾性的气质类型有（）。","done":false,"origin":"第一/二轮","kp_id":"X6","options":["胆汁质","粘液质","多血质","抑郁质"],"answer":[0,2]},{"id":"M44","type":"multi","num":44,"q":"按照情绪发生的速度、强度和持续时间对情绪的划分可将情绪状态分为（）。","done":false,"origin":"第一/二轮","kp_id":"C5","options":["心境","激情","应激","情境"],"answer":[0,1,2]},{"id":"M45","type":"multi","num":45,"q":"美国心理学家斯腾伯格提出的爱情理论，认为爱情由三个基本成分组成，这三个基本成分为（）。","done":false,"origin":"第一/二轮","kp_id":"X1","options":["激情","承诺","尊重","亲密"],"answer":[0,1,3]},{"id":"M46","type":"multi","num":46,"q":"从挫折产生原因的角度看,可将挫折划分为()","done":false,"origin":"第一/二轮","kp_id":"X4","options":["丧失挫折","行为挫折","需要挫折","目标挫折"],"answer":[0,1,2,3]},{"id":"M47","type":"multi","num":47,"q":"在恋爱中，引发冲突的潜在因素很多。以下属于心理学家彼德森称为引起爱情冲突事件的常见类别的是（）。","done":false,"origin":"第一/二轮","kp_id":"C7","options":["无理要求","批评","累积的愤怒","拒绝"],"answer":[0,1,2,3]},{"id":"M48","type":"multi","num":48,"q":"根据世界卫生组织对健康做出的定义，健康包括（）","done":false,"origin":"第一/二轮","kp_id":"C1","options":["身体健康","心理健康","道德健康","社会适应性良好"],"answer":[0,1,2,3]},{"id":"M49","type":"multi","num":49,"q":"生命的特点有()。","done":false,"origin":"第一/二轮","kp_id":"C11","options":["生命是美好的","生命是珍贵的","生命是独特的","生命是奇妙的"],"answer":[0,1,2,3]},{"id":"M50","type":"multi","num":50,"q":"心理健康教育的内容。","done":false,"origin":"第三轮","kp_id":"X11","options":["个性健康教育","积极适应教育","认知发展教育","情绪稳定教育"],"answer":[0,1,2,3]},{"id":"M51","type":"multi","num":51,"q":"个性心理包括。","done":false,"origin":"第三轮","kp_id":"X1","options":["个性心理倾向","个性心理特征","心理现象","心理过程"],"answer":[0,1]},{"id":"M52","type":"multi","num":52,"q":"健康包括。","done":false,"origin":"第三轮","kp_id":"C1","options":["有良好道德","良好适应能力","生理健康","心理健康"],"answer":[2,3]},{"id":"M53","type":"multi","num":53,"q":"自我体验包括。","done":false,"origin":"第三轮","kp_id":"C2","options":["自卫","自立","自卑","优越感"],"answer":[2,3]},{"id":"M54","type":"multi","num":54,"q":"社会自我包括。","done":false,"origin":"第三轮","kp_id":"C2","options":["性别","舒适感","权利","力量"],"answer":[2,3]},{"id":"M55","type":"multi","num":55,"q":"以下表述中，哪些属于气质的特征。","done":false,"origin":"第三轮","kp_id":"X6","options":["恒定性","可变性","稳定性","天赋性"],"answer":[1,2,3]},{"id":"M56","type":"multi","num":56,"q":"属于A型性格的心理特点和生活方式的有。","done":false,"origin":"第三轮","kp_id":"X6","options":["快节奏","好胜心强","逆来顺受","过高的抱负"],"answer":[0,1,3]},{"id":"M57","type":"multi","num":57,"q":"以下表述正确的是。","done":false,"origin":"第三轮","kp_id":"X6","options":["气质类型无好坏之分","气质类型有好坏之分","气质能决定一个人的社会价值和成就高低","气质不能决定一个人的社会价值和成就高低"],"answer":[0,3]},{"id":"M58","type":"multi","num":58,"q":"以下哪些是健康的情绪表现。","done":false,"origin":"第三轮","kp_id":"C5","options":["能调控不良情绪","积极、愉悦的情绪基调","适度的情绪反应","高级社会性情感发展良好"],"answer":[0,1,2,3]},{"id":"M59","type":"multi","num":59,"q":"以下调节情绪的方法中，哪些属于宣泄调节。","done":false,"origin":"第三轮","kp_id":"C5","options":["倾诉","哭泣","深呼吸","剧烈运动"],"answer":[0,1,3]},{"id":"M60","type":"multi","num":60,"q":"大学生意志品质的常见问题有。","done":false,"origin":"第三轮","kp_id":"X4","options":["优柔寡断","易受暗示性","缺乏恒心","冲动性"],"answer":[0,1,2]},{"id":"M61","type":"multi","num":61,"q":"意志自制性的两个基本特征是。","done":false,"origin":"第三轮","kp_id":"X4","options":["与精力和毅力密切相关","高度的忍耐力","强抗干扰能力","经得起长期磨练"],"answer":[1,2]},{"id":"M62","type":"multi","num":62,"q":"生活中，改变优柔寡断意志缺陷的方法有。","done":false,"origin":"第三轮","kp_id":"X4","options":["拓展知识面","树立信心、敢于决断","培养正确得失观","增加社会交往"],"answer":[0,1,3]},{"id":"M63","type":"multi","num":63,"q":"对于具备一定智商的大学生来讲，（ ）等对学习更具有影响力，这是非智力因素对学习起到的动力、强化、调节等方面的作用。","done":false,"origin":"第三轮","kp_id":"X6","options":["学习兴趣","个性","学习动机","情绪、态度、意志"],"answer":[0,1,2,3]},{"id":"M64","type":"multi","num":64,"q":"人际关系是人们在人际交往的过程中发生发展和建立起来的人与人之间的关系。人际关系的特点有","done":false,"origin":"第三轮","kp_id":"X12","options":["社会性","主动性","情感性","互为主体性"],"answer":[0,1,2,3]},{"id":"M65","type":"multi","num":65,"q":"大学生文明的恋爱行为包括：。","done":false,"origin":"第三轮","kp_id":"C7","options":["表达方式文明","恋爱形象文明","男女之间要平等","行为举止文明"],"answer":[0,1,2]},{"id":"M66","type":"multi","num":66,"q":"兴趣是指个体积极探究事物的认知倾向，这种倾向常有等特征。","done":false,"origin":"第三轮","kp_id":"X6","options":["短暂","持久","稳定","主动"],"answer":[1,2,3]},{"id":"M67","type":"multi","num":67,"q":"求职面试的基本原则有。","done":false,"origin":"第三轮","kp_id":"X10","options":["积极主动原则","诚实原则","谦虚原则","表现自我原则"],"answer":[1,2]},{"id":"M68","type":"multi","num":68,"q":"择业角色错位的表现有。","done":false,"origin":"第三轮","kp_id":"X10","options":["自骄清高、优柔寡断","孤芳自赏、虚荣侥幸","求地位、保稳定，择业观念比较陈旧","互相攀比、嫉妒他人"],"answer":[0,1,3]},{"id":"M69","type":"multi","num":69,"q":"心理咨询的基本原则有。","done":false,"origin":"第三轮","kp_id":"X7","options":["咨询、治疗、预防相结合的原则","抚慰与教育性原则","信任支持性原则","指导性原则"],"answer":[0,1]},{"id":"T1","type":"tf","num":1,"q":"心理健康与否是一个动态的过程，不是固定不变的。（）","done":false,"origin":"第一/二轮","kp_id":"C1","options":["正确","错误"],"answer":0},{"id":"T2","type":"tf","num":2,"q":"语音运用和表达能力是面试过程需要掌握的技巧。","done":false,"origin":"第一/二轮","kp_id":"X10","options":["正确","错误"],"answer":0},{"id":"T3","type":"tf","num":3,"q":"对情绪的调节与控制其实就是对情绪的抑制或压抑。（）","done":false,"origin":"第一/二轮","kp_id":"C9","options":["正确","错误"],"answer":1},{"id":"T4","type":"tf","num":4,"q":"危机就是指心理危机。","done":false,"origin":"第一/二轮","kp_id":"C11","options":["正确","错误"],"answer":1},{"id":"T5","type":"tf","num":5,"q":"心理健康的概念是由心理卫生的概念延伸过来的。（）","done":false,"origin":"第一/二轮","kp_id":"C1","options":["正确","错误"],"answer":0},{"id":"T6","type":"tf","num":6,"q":"自我意识包含：主观的我和客观的我。（）","done":false,"origin":"第一/二轮","kp_id":"C2","options":["正确","错误"],"answer":1},{"id":"T7","type":"tf","num":7,"q":"生命是不可逆转的。","done":false,"origin":"第一/二轮","kp_id":"C11","options":["正确","错误"],"answer":0},{"id":"T8","type":"tf","num":8,"q":"自我意识的完善是在青春期。（）","done":false,"origin":"第一/二轮","kp_id":"C2","options":["正确","错误"],"answer":1},{"id":"T9","type":"tf","num":9,"q":"成年人的人格可塑性较大。（）","done":false,"origin":"第一/二轮","kp_id":"X6","options":["正确","错误"],"answer":1},{"id":"T10","type":"tf","num":10,"q":"心理学家在对爱情发展进行追踪研究后，发现一个成熟、可以称之为真爱的恋情必须先后经历共存、共生、反依赖和独立四个阶段。（）","done":false,"origin":"第一/二轮","kp_id":"X1","options":["正确","错误"],"answer":1},{"id":"T12","type":"tf","num":12,"q":"气质有好坏之分。（）","done":false,"origin":"第一/二轮","kp_id":"X6","options":["正确","错误"],"answer":1},{"id":"T13","type":"tf","num":13,"q":"刻板效应是指个人言行举止过分拘泥于特定角色的心理倾向。（）","done":false,"origin":"第一/二轮","kp_id":"X12","options":["正确","错误"],"answer":1},{"id":"T14","type":"tf","num":14,"q":"冰山模型隐喻:一个人大部分的素养是无法测量和验证的。","done":false,"origin":"第一/二轮","kp_id":"X10","options":["正确","错误"],"answer":0},{"id":"T16","type":"tf","num":16,"q":"情绪健康的标准是不会处于消极情绪状态中。（）","done":false,"origin":"第一/二轮","kp_id":"C5","options":["正确","错误"],"answer":1},{"id":"T17","type":"tf","num":17,"q":"正确的自我评价是一切心理活动的最基本的心理前提。（）","done":false,"origin":"第一/二轮","kp_id":"C2","options":["正确","错误"],"answer":1},{"id":"T18","type":"tf","num":18,"q":"从众行为都是消极的。（）","done":false,"origin":"第一/二轮","kp_id":"X12","options":["正确","错误"],"answer":1},{"id":"T19","type":"tf","num":19,"q":"学习压力过大、学习困难的学生也是重点的关注对象。","done":false,"origin":"第一/二轮","kp_id":"C6","options":["正确","错误"],"answer":0},{"id":"T20","type":"tf","num":20,"q":"求职过程中遇到的所有问题都应该求助师长。","done":false,"origin":"第一/二轮","kp_id":"X10","options":["正确","错误"],"answer":1},{"id":"T21","type":"tf","num":21,"q":"无病即健康。（）","done":false,"origin":"第一/二轮","kp_id":"C1","options":["正确","错误"],"answer":1},{"id":"T22","type":"tf","num":22,"q":"角色固着有碍正常的人际交往，因此是没有任何好处的。（）","done":false,"origin":"第一/二轮","kp_id":"X12","options":["正确","错误"],"answer":1},{"id":"T23","type":"tf","num":23,"q":"失恋时最好不要让别人知道，以免给自己带来更大的心理负荷。（）","done":false,"origin":"第一/二轮","kp_id":"C7","options":["正确","错误"],"answer":1},{"id":"T24","type":"tf","num":24,"q":"自我认识是自我意识的认知成分。（）","done":false,"origin":"第一/二轮","kp_id":"C2","options":["正确","错误"],"answer":0},{"id":"T25","type":"tf","num":25,"q":"自我发展过程中最重要的就是婴儿时期。（）","done":false,"origin":"第一/二轮","kp_id":"C2","options":["正确","错误"],"answer":1},{"id":"T26","type":"tf","num":26,"q":"如果身边有处于心理危机的同学,应尽力帮助他,如果情况没有好转应立刻向老师或咨询中心求助。","done":false,"origin":"第一/二轮","kp_id":"C11","options":["正确","错误"],"answer":0},{"id":"T27","type":"tf","num":27,"q":"成年早期需要获得的品质是支配和价值感。（）","done":false,"origin":"第一/二轮","kp_id":"X13","options":["正确","错误"],"answer":1},{"id":"T28","type":"tf","num":28,"q":"埃里克森的自我发展学说认为人的自我发展可以分为8个阶段。（）","done":false,"origin":"第一/二轮","kp_id":"C2","options":["正确","错误"],"answer":0},{"id":"T29","type":"tf","num":29,"q":"自我意识就是个体对于自己的认识。（）","done":false,"origin":"第一/二轮","kp_id":"C2","options":["正确","错误"],"answer":1},{"id":"T30","type":"tf","num":30,"q":"人际关系是人与人之间在活动过程中形成的直接的心理上的关系或心理上的距离。（）","done":false,"origin":"第一/二轮","kp_id":"X12","options":["正确","错误"],"answer":0},{"id":"T31","type":"tf","num":31,"q":"人格的稳定性是指那些经常表现出来的特点，是一贯的行为方式的总和。（）","done":false,"origin":"第一/二轮","kp_id":"X6","options":["正确","错误"],"answer":0},{"id":"T32","type":"tf","num":32,"q":"自我控制是指个体对自己行为的控制。（）","done":false,"origin":"第一/二轮","kp_id":"C2","options":["正确","错误"],"answer":1},{"id":"T33","type":"tf","num":33,"q":"心理危机是一种精神疾病、正常人不会陷入心理危机。","done":false,"origin":"第一/二轮","kp_id":"C11","options":["正确","错误"],"answer":1},{"id":"T34","type":"tf","num":34,"q":"情绪不是自发的，而是由刺激所引发的。（）","done":false,"origin":"第一/二轮","kp_id":"C5","options":["正确","错误"],"answer":0},{"id":"T35","type":"tf","num":35,"q":"主动提出分手的一方一定没有被抛弃感。","done":false,"origin":"第一/二轮","kp_id":"X13","options":["正确","错误"],"answer":1},{"id":"T36","type":"tf","num":36,"q":"自我是通过自己和自己对话而得到的。（）","done":false,"origin":"第一/二轮","kp_id":"C2","options":["正确","错误"],"answer":1},{"id":"T37","type":"tf","num":37,"q":"推动人类学习的内部力量是学习动机。（）","done":false,"origin":"第一/二轮","kp_id":"C6","options":["正确","错误"],"answer":0},{"id":"T38","type":"tf","num":38,"q":"上学塞车迟到、父母责骂、某科考试不理想等属于一般挫折。()","done":false,"origin":"第一/二轮","kp_id":"C9","options":["正确","错误"],"answer":0},{"id":"T39","type":"tf","num":39,"q":"处理心理危机的同学会出现强烈的情感反应,情感爆发或哭泣不利干他们的情感得到释放。","done":false,"origin":"第一/二轮","kp_id":"C11","options":["正确","错误"],"answer":1},{"id":"T40","type":"tf","num":40,"q":"因为人格的存在，我们的行为具有跨时间的一致性。（）","done":false,"origin":"第一/二轮","kp_id":"X6","options":["正确","错误"],"answer":0},{"id":"T41","type":"tf","num":41,"q":"人类最主要的压力源是人,人际关系是压力最主要的来源。()","done":false,"origin":"第一/二轮","kp_id":"X16","options":["正确","错误"],"answer":0},{"id":"T42","type":"tf","num":42,"q":"爱、金钱、地位、信息、物品和服务是霍曼斯社会交换理论中的6种基本回报。（）","done":false,"origin":"第一/二轮","kp_id":"X12","options":["正确","错误"],"answer":0},{"id":"T43","type":"tf","num":43,"q":"随着社会的发展和进步，同性恋逐渐被去病化，被认为是少数人特有的生活方式而被广泛接纳。（）","done":false,"origin":"第一/二轮","kp_id":"X8","options":["正确","错误"],"answer":0},{"id":"T44","type":"tf","num":44,"q":"根据斯腾伯格的爱情三元理论，只有承诺，没有亲密和激情的爱情被称为伴侣式爱情。（）","done":false,"origin":"第一/二轮","kp_id":"X15","options":["正确","错误"],"answer":1},{"id":"T45","type":"tf","num":45,"q":"面对有自杀想法的人,不能谈及自杀,这样会使他更加想不开。","done":false,"origin":"第一/二轮","kp_id":"C11","options":["正确","错误"],"answer":1},{"id":"T47","type":"tf","num":47,"q":"心理咨询的对象是心理变态的人。（）","done":false,"origin":"第一/二轮","kp_id":"X7","options":["正确","错误"],"answer":1},{"id":"T48","type":"tf","num":48,"q":"只有女生才要注意性保护问题，男生没有这个必要。（）","done":false,"origin":"第一/二轮","kp_id":"X8","options":["正确","错误"],"answer":1},{"id":"T49","type":"tf","num":49,"q":"学习是人类独有的行为。（）","done":false,"origin":"第一/二轮","kp_id":"C6","options":["正确","错误"],"answer":1},{"id":"T50","type":"tf","num":50,"q":"并不是每个人都会遇到危机的。","done":false,"origin":"第一/二轮","kp_id":"C11","options":["正确","错误"],"answer":1},{"id":"T51","type":"tf","num":51,"q":"人格结构的核心是自我体验。（）","done":false,"origin":"第一/二轮","kp_id":"C2","options":["正确","错误"],"answer":0},{"id":"T52","type":"tf","num":52,"q":"相比于回避型和焦虑-矛盾型，安全型的人会对爱情更加信任、投入，拥有更为满足、更加相互依赖和更加亲密的浪漫关系。（）","done":false,"origin":"第一/二轮","kp_id":"X15","options":["正确","错误"],"answer":0},{"id":"T53","type":"tf","num":53,"q":"家庭是爱的源头,不会成为压力的来源。()","done":false,"origin":"第一/二轮","kp_id":"X16","options":["正确","错误"],"answer":1},{"id":"T54","type":"tf","num":54,"q":"自我就是对自己的看法。（）","done":false,"origin":"第一/二轮","kp_id":"C2","options":["正确","错误"],"answer":1},{"id":"T55","type":"tf","num":55,"q":"广义的学习，是指人和动物在生活过程中通过练习获得个体行为经验的过程。（）","done":false,"origin":"第一/二轮","kp_id":"C6","options":["正确","错误"],"answer":0},{"id":"T56","type":"tf","num":56,"q":"如果对考试十分重视，考试焦虑程度高，那么学习效率也会最高。（）","done":false,"origin":"第一/二轮","kp_id":"C6","options":["正确","错误"],"answer":1},{"id":"T57","type":"tf","num":57,"q":"多血质的人常常沉着、安静。（）","done":false,"origin":"第一/二轮","kp_id":"X6","options":["正确","错误"],"answer":1},{"id":"T58","type":"tf","num":58,"q":"对于处于心理危机的同学应多劝解他,让他多想想父母。","done":false,"origin":"第一/二轮","kp_id":"C11","options":["正确","错误"],"answer":1},{"id":"T59","type":"tf","num":59,"q":"抑郁质的人较外向。（）","done":false,"origin":"第一/二轮","kp_id":"X6","options":["正确","错误"],"answer":1},{"id":"T60","type":"tf","num":60,"q":"真诚待人是职场人际关系中的交往原则。","done":false,"origin":"第一/二轮","kp_id":"C3","options":["正确","错误"],"answer":0},{"id":"T61","type":"tf","num":61,"q":"“从众”指个人受到外界人群行为的影响，而在自己的知觉、判断、认识上表现出符合于公众舆论或多数人的行为方式。（）","done":false,"origin":"第一/二轮","kp_id":"X2","options":["正确","错误"],"answer":0},{"id":"T62","type":"tf","num":62,"q":"一个人在社会上要取得成功,IQ比EQ重要。","done":false,"origin":"第一/二轮","kp_id":"X3","options":["正确","错误"],"answer":1},{"id":"T63","type":"tf","num":63,"q":"相对于“恋”，“爱”要承担更多的社会责任。","done":false,"origin":"第一/二轮","kp_id":"C7","options":["正确","错误"],"answer":0},{"id":"T64","type":"tf","num":64,"q":"冰山理论包括意识、前意识和潜意识。（）","done":false,"origin":"第一/二轮","kp_id":"X6","options":["正确","错误"],"answer":0,"note":"原题“潜意识和潜意识”应为“前意识和潜意识”，已订正。"},{"id":"T65","type":"tf","num":65,"q":"按照情绪发生的速度、强度和持续时间对情绪的划分可将情绪状态分为心境、应激、激情三种状态。（）","done":false,"origin":"第一/二轮","kp_id":"C5","options":["正确","错误"],"answer":0},{"id":"T66","type":"tf","num":66,"q":"校风、班风、教师和同伴的对学生的人格起着影响作用。（）","done":true,"origin":"第一/二轮","kp_id":"X6","options":["正确","错误"],"answer":0},{"id":"T67","type":"tf","num":67,"q":"从所具有的品性看，情感一般不稳定，具有较大波动性。（）","done":true,"origin":"第一/二轮","kp_id":"C5","options":["正确","错误"],"answer":1},{"id":"T68","type":"tf","num":68,"q":"电影《金刚》中金刚和女主角的爱情是柏拉图式的爱情。","done":true,"origin":"第一/二轮","kp_id":"C7","options":["正确","错误"],"answer":0},{"id":"T69","type":"tf","num":69,"q":"按照情绪发生强度、持续性和紧张度，可以把情绪分为心境、应激、激情","done":true,"origin":"第一/二轮","kp_id":"C5","options":["正确","错误"],"answer":1},{"id":"T70","type":"tf","num":70,"q":"人格使人们的行为可以预测。（）","done":true,"origin":"第一/二轮","kp_id":"X6","options":["正确","错误"],"answer":0},{"id":"T71","type":"tf","num":71,"q":"焦虑症是一种以持久的心境低落为主要特征的神经症性障碍。（）","done":true,"origin":"第一/二轮","kp_id":"C5","options":["正确","错误"],"answer":1},{"id":"T72","type":"tf","num":72,"q":"大学生的学习不仅具有专业性，同时也具有多样性。（）","done":true,"origin":"第一/二轮","kp_id":"C6","options":["正确","错误"],"answer":0},{"id":"T73","type":"tf","num":73,"q":"单恋较多地出现在性格内向、敏感、富于幻想、自卑感强者身上。他们一般不采取攻击性的行动，只是沉迷于虚幻的情爱之中。（）","done":true,"origin":"第一/二轮","kp_id":"C9","options":["正确","错误"],"answer":0},{"id":"T74","type":"tf","num":74,"q":"大学生遭到教师当众点名批评,受到同学的排斥、讽刺,考试不及格,交不到知心的朋友,与父母交往或因父母教育方法不当等会引起交往性挫折。()","done":true,"origin":"第一/二轮","kp_id":"X12","options":["正确","错误"],"answer":1},{"id":"T75","type":"tf","num":75,"q":"每个人都有着强大的潜能。","done":true,"origin":"第一/二轮","kp_id":"X1","options":["正确","错误"],"answer":0},{"id":"T76","type":"tf","num":76,"q":"从众效应是指在群体作用下，个人调整与改变自己以求与他人保持一致。（）","done":true,"origin":"第一/二轮","kp_id":"X2","options":["正确","错误"],"answer":0},{"id":"T77","type":"tf","num":77,"q":"性格的可塑性比气质大。（）","done":true,"origin":"第一/二轮","kp_id":"X6","options":["正确","错误"],"answer":0},{"id":"T78","type":"tf","num":78,"q":"自慰是邪恶的，是不道德的，因此大学生要培养高尚情操，杜绝自慰现象的发生。（）","done":true,"origin":"第一/二轮","kp_id":"X8","options":["正确","错误"],"answer":1},{"id":"T79","type":"tf","num":79,"q":"职业素养是人的一种崇高的政治思想境界。","done":true,"origin":"第一/二轮","kp_id":"X10","options":["正确","错误"],"answer":1},{"id":"T80","type":"tf","num":80,"q":"放松训练又称松弛反应训练或自我调整疗法,是一种通过机体的主动放松来增强对机体的自我控制能力的有效方法。()","done":true,"origin":"第一/二轮","kp_id":"C2","options":["正确","错误"],"answer":0},{"id":"T81","type":"tf","num":81,"q":"情绪的ABC理论中，A是指诱发性事件，B指个体所遇到的诱发性事件之后产生的相应信念，即他对这一事件的想法、解释和评价，C指在特定的情景下，个体的情绪及行为的结果。（）","done":true,"origin":"第一/二轮","kp_id":"X14","options":["正确","错误"],"answer":0},{"id":"F1","type":"fill","num":1,"q":"看一个人的行为是否偏离或违反社会规范，以此判别心理是否正常的方法，称之为＿＿＿＿标准。","done":false,"origin":"第三轮","kp_id":"C10","answers":["社会规范"],"blanks":1},{"id":"F2","type":"fill","num":2,"q":"精神分析的人格理论中，遵循快乐原则的是＿＿＿＿，而遵循现实原则的是＿＿＿＿。","done":false,"origin":"第三轮","kp_id":"X6","answers":["本我","自我"],"blanks":2},{"id":"F3","type":"fill","num":3,"q":"心理治疗要求来访者充分信任治疗师并敞开自己的内心世界，允许治疗师探询＿＿＿＿，目的是使病情好转或创伤愈合；同时要求心理治疗师遵守＿＿＿＿，理解和尊重来访者的情感，不得把在治疗过程中获取的资料泄露给第三者。","done":false,"origin":"第三轮","kp_id":"X7","answers":["极端个人的隐私和秘密","保密原则"],"blanks":2},{"id":"F4","type":"fill","num":4,"q":"心理咨询的形式按途径分为门诊、＿＿＿＿、＿＿＿＿、现场、＿＿＿＿（专栏）咨询等。","done":false,"origin":"第三轮","kp_id":"X7","answers":["电话","信函","新闻媒介"],"blanks":3},{"id":"F5","type":"fill","num":5,"q":"心理是人脑对客观现实的反映，既有＿＿＿＿，也有＿＿＿＿。","done":false,"origin":"第三轮","kp_id":"X1","answers":["主观性","客观性"],"blanks":2},{"id":"F6","type":"fill","num":6,"q":"心理咨询的形式可分为＿＿＿＿和＿＿＿＿。","done":false,"origin":"第三轮","kp_id":"X7","answers":["个别咨询","团体咨询"],"blanks":2},{"id":"F7","type":"fill","num":7,"q":"弗洛伊德认为，本我服从于＿＿＿＿原则，自我服从于＿＿＿＿原则，超我服从于＿＿＿＿原则。","done":false,"origin":"第三轮","kp_id":"X6","answers":["快乐","现实","道德"],"blanks":3},{"id":"F8","type":"fill","num":8,"q":"行为主义心理学的一个著名实验是＿＿＿＿。世界上第一个心理实验室于＿＿＿＿年，在＿＿＿＿大学，由德国心理学家＿＿＿＿所创立。","done":false,"origin":"第三轮","kp_id":"X1","answers":["操作性条件反射","1879","莱比锡","冯特"],"blanks":4},{"id":"F9","type":"fill","num":9,"q":"一般情况下，我们可以从认知、情绪和＿＿＿＿三方面来理解一个人的心理。","done":false,"origin":"第三轮","kp_id":"X1","answers":["情感"],"blanks":1},{"id":"F10","type":"fill","num":10,"q":"办事优柔寡断、顾虑重重、患得患失的人，是缺乏意志＿＿＿＿的表现。","done":false,"origin":"第三轮","kp_id":"X4","answers":["果断性"],"blanks":1},{"id":"F11","type":"fill","num":11,"q":"办事虎头蛇尾、见异思迁、朝秦暮楚，是缺乏意志＿＿＿＿的表现。","done":false,"origin":"第三轮","kp_id":"X4","answers":["坚韧性"],"blanks":1},{"id":"F12","type":"fill","num":12,"q":"暗示可分为＿＿＿＿和＿＿＿＿。","done":false,"origin":"第三轮","kp_id":"X1","answers":["他人暗示","自我暗示"],"blanks":2},{"id":"F13","type":"fill","num":13,"q":"判断一个人的心理是否正常，只能通过比较的方法：一是与＿＿＿＿比较，二是与个人以往一贯的＿＿＿＿和＿＿＿＿相比较。","done":false,"origin":"第三轮","kp_id":"C10","answers":["社会认可的行为常模","心理状态","行为模式"],"blanks":3},{"id":"F14","type":"fill","num":14,"q":"行为学者认为，人格障碍是＿＿＿＿的结果。","done":false,"origin":"第三轮","kp_id":"X1","answers":["社会学习"],"blanks":1},{"id":"F15","type":"fill","num":15,"q":"心理不健康与心理健康并非泾渭分明的对立的两极，而是一个＿＿＿＿的状态。","done":false,"origin":"第三轮","kp_id":"C1","answers":["连续"],"blanks":1}],"library":{"C1":{"id":"C1","kind":"chapter","chapter_no":1,"title":"第1章 大学生心理健康与自我发展","source":"《心理重点梳理》第1章《大学生心理健康与自我发展》；对应《心理第四版课本》第1章","text":"第1章  大学生心理健康与自我发展\n一、健康与心理健康\n● 健康（WHO）：健康不仅是没有疾病和虚弱，而是在身体上、心理上和社会适应\n上的完好状态；现代健康包括躯体健康、心理健康、社会适应良好和道德健康，是多\n元、系统、全面的正向状态。\n● 心理健康定义（教材）：心理健康是一种持续良好的状态，在这种状态下，个体不\n仅没有心理疾病或变态，而且能够持续对环境做出良好的适应，并能保持旺盛的生命\n力，充分发挥身心的潜能。\n● 国内心理健康八大标准：① 智力发育正常；② 情绪积极稳定；③ 意志坚定自制；\n④ 人格完善和谐；⑤ 自我意识正确；⑥ 人际关系协调；⑦ 社会适应正常；⑧ 心理行\n为符合年龄特征。\n● 马斯洛十条标准：有充分的自我安全感与自尊心价值感；能充分了解自己并恰当评\n价自己的能力；生活目标与理想切合实际；不脱离周围现实环境、有自知之明；保持\n人格完整和谐；具有从经验中学习的能力；能保持良好的人际关系；能适度表达和控\n制情绪；在符合集体要求前提下发挥个性；在不违背社会规范条件下恰当满足个人基\n本需求。\n● 五快三良好：五快：食得快、便得快、睡得快、说得快、走得快；三良好：良好的\n个性、良好的处事能力、良好的人际关系。\n● 相关观点：奥尔波特：心理健康的人在理性和有意识的水平上活动，积极追求目\n标、希望和理想，并形成自我同一性；《简明不列颠百科全书》：心理健康不是绝对\n的十全十美状态。\n● 整体健康关系：生理健康是心理健康的基础和载体，心理健康是生理健康的条件和\n保证。\n二、大学生心理发展的基本特征\n① 抽象思维迅速发展，但易有主观片面性；② 社会情感日益丰富，但情绪波动性较\n大；③ 意志水平明显提高，但不够平衡稳定；④ 自我意识逐渐增强，但发展仍不成\n熟；⑤ 性意识进一步觉醒，但应对能力不强；⑥ 社会需求日益迫切，但社会经验不\n足；⑦ 人格发展基本成熟，但不够完善。\n三、大学生心理发展的阶段特征\n● 心理适应阶段（准备发展阶段）：社会角色由中学到大学；奋斗目标由考试到深\n造；学习方式由监督到自觉；生活方式由依赖到独立；人际关系由旧友到新朋。\n● 稳定发展阶段：基础目标：寻求知识的广度和深度；技术目标：寻求能力的内化与\n实践；理想目标：寻求思维的理性与进步；生活目标：寻求情感的亲密与稳定。\n● 趋于成熟阶段（毕业季）：深造还是就业；重薪还是重工；恋爱放弃还是坚守。\n四、关注大学生心理健康的意义\n① 新时代要求高校培养大学生健全的人格；② 心理健康有利于培养大学生终身学习\n能力；③ 社会激烈的竞争要求大学生提高承受压力的能力。\n五、大学生心理自我调适的策略\n● 问题解决取向：指向环境改造的应对（初级控制：主动改造环境、创造性适应；次\n级控制：改变自己顺应环境、被动性适应）；指向个体发展的应对（提高自身技能、\n学习新行为新技术）。\n● 认知改变取向：以合理认知取代不合理认知以改善情绪、调控行为；ABC 理论。\n不合理信念三个共同特征：绝对化要求（必须成功）、过分概括化（考差＝人没\n用）、糟糕至极（考差＝人生完了）。\n● 情绪宣泄取向：正确地表达各类情绪，合理地宣泄不良情绪。\n● 行为塑造取向：将良好生活行为习惯化，坚持健康、文明的生活方式以维护身心健\n康。\n● 拓展阅读：《登天的感觉》《自卑与超越》。"},"C2":{"id":"C2","kind":"chapter","chapter_no":2,"title":"第2章 大学生的自我意识","source":"《心理重点梳理》第2章《大学生的自我意识》；对应《心理第四版课本》第2章","text":"第2章  大学生的自我意识\n一、概念与结构\n● 概念：个体对自己存在的一切的认识，包括生理特征、心理特征、人际关系三个层\n次的认识。\n● 内容角度：生理自我（身体认识与感受，饱饿、累、占有感、支配感等）、社会自\n我（社会关系、人际关系中的角色地位等）、心理自我（智力、兴趣、气质、性格、\n理想等，是核心）。\n● 形式角度：自我认识（对自己及周围关系的认识）、自我体验（对自己所持的态\n度，自尊、自卑、自豪等）、自我调控（对心理活动和行为的自我监督、调节）。\n● 观念角度：现实自我（对现实自我的认识）、投射自我（想象别人对自己的看\n法）、理想自我（个体想达到的完美形象）。\n二、自我意识的性质与作用\n● 性质：社会性（个体社会化）、形象性（注意周围人的期待和评价）、能动性（自\n觉主动地认识、调节和控制自己）、同一性（过去、现在、未来的协调统一）。\n● 作用：提高认识水平、丰富情感世界、发展意志品质、促进道德形成、保障心理健\n康。\n三、自我意识的发展过程：分化—矛盾与冲突—整合\n每个人都是主体我和客体我的统一体。主要冲突：主观我与客观我、理想我与现实\n我、独立与依附、自负与自卑、渴望交往与心灵闭锁、理智与情感。\n● 自我建立：积极自我——自我肯定；消极自我——自我否定（自我贬损型／自我夸\n大型）、自我冲突（自我矛盾型／自我萎缩型）。\n四、大学生自我意识发展的特点\n● 自我认知：不断深化、更具主动性、自我评价趋于客观全面。\n● 自我体验：具有丰富性、敏感性、深刻性和波动性。\n● 自我调控：自我控制能力明显提高、自我设计愿望强烈、具有强烈的独立意识和自\n信心。\n五、常见自我意识偏差及其调适\n偏差类型：过分自我接纳（自我中心）、过分自我拒绝（过度自卑）、过分追求完美\n（苛求完美）、过分自我中心。\n调适要点：树立健康人生观，正确评估自己，尊重他人，换位思考、将心比心；建立\n正确认知观念（不存在十全十美）；确立合理参考体系和立足点，目标合理恰当；接\n纳自己的不完美；认清危害并有勇气和决心改变；客观认识自己、无条件接纳自己；\n正确表现自己，调整期望和抱负；保持一定独立，学会欣赏他人，建立客观的自我评\n价，学会承受挫折。\n六、自我意识完善的途径\n● 正确认识自我：内省法、比较法、经验法（以往经验，直接与间接经验）、交流法\n（从做事中、与他人交流中认识自己）。\n● 积极悦纳自我：接纳善待不完美的自己，发现并喜欢有潜能的自己，允许自己犯\n错，正确对待挫折和失败。\n● 合理调控自我：合理定位理想自我，培养健全的意志品质，注重辩证思维方法，培\n养自信心。\n● 不断完善和超越自我：加强自我修养，从点滴小事做起，不断塑造自己、超越自己\n（修身、齐家、治国、平天下）。\n● 良好自我意识标准：正确地认识自我、真实地接纳自我；积极的自我体验、勇敢的\n自我开放；恰当的自我控制、持续的自我发展。"},"C3":{"id":"C3","kind":"chapter","chapter_no":3,"title":"第3章 大学生的人际交往与调适","source":"《心理重点梳理》第3章《大学生的人际交往与调适》；对应《心理第四版课本》第3章","text":"第3章  大学生的人际交往与调适\n一、人际交往的概念及功能\n● 概念：动态：人与人之间为实现一定目的、借助一定手段进行的联系和接触，从而\n在心理上发生相互影响的过程；静态：人与人之间已经形成的关系（人际关系）。\n● 功能：信息交流、自知知人、促进社会化、确立自我价值感与表现自我、人际协\n调、身心保健。\n二、常见的人际交往理论\n● 社会交换理论：人与人之间的信息沟通和物品交换，包括物质交换、非物质交换和\n心理财富交换。\n● 人际需要三维理论：包容需要、支配需要、情感需要。\n● 伯恩 PAC 理论：P（父母）独断独行；A（成人）冷静客观；C（儿童）任人摆\n布、遇事畏缩、喜怒无常。\n● 符号相互作用论：强调对他人行为的预测和行为效果反馈。\n三、人际交往的原则\n诚实信用、公平平等、互相尊重、互利互补、宽容谦让。\n四、大学生人际交往的特点\n迫切性与开放性、广泛性与时代性、平等性与不平衡性、理想性与实惠性、情感浓烈\n但不稳定。\n五、影响人际交往的因素\n时空邻近性与熟悉性、相似性与互补性、外貌因素、个性因素；以及心理因素、认知\n偏差因素、情感因素。\n六、人际交往中的心理效应\n● 晕轮效应：先入为主，“情人眼里出西施”“爱屋及乌、一好百好、一俊遮百\n丑”。\n● 首因效应：第一印象，主要影响陌生人交往。\n● 近因效应：最后印象深刻，主要影响熟人交往。\n● 投射效应：以己度人，把自己的情感、意志特征投射到他人身上。\n● 刻板效应：社会刻板印象，对某一类人或事物固定、概括而笼统的看法。\n七、人际交往中常见的心理问题及调适\n问题类型：自卑、自负、嫉妒、害羞、猜疑、孤独。\n● 认知偏差矫正：用联系、发展的观点看待交往对象及其行为（首因、近因）；用全\n面观点观察（晕轮）；坚持共性与个性统一、尤其重视个性原则（刻板印象）；坚持\n理智原则、不能感情用事（投射）；克服主观心理因素对社会认知偏差的影响。\n八、人际交往的艺术\n● 沟通距离四等级：亲密距离 0–46 厘米（父母子女、恋人）；个人距离 0.46–1.2\n米（朋友）；社会距离 1.2–3.6 米（上下级、顾客与售货人员、医患、师生）；公众\n距离 3.6–7.5 米（正式交往与陌生人之间）。\n● 语言艺术：称呼得体；说话注意礼貌：准确运用语言（清楚、生动准确、有感染\n力、逻辑性强），语音、语调、语速恰当，把握讲笑话的分寸，进行适度、真诚的赞\n美。\n● 非语言艺术：面部表情（眼神对视一般停留约 0.3 秒）、手势、空间距离等。"},"C4":{"id":"C4","kind":"chapter","chapter_no":4,"title":"第4章 大学生的健康人格与塑造","source":"《心理重点梳理》第4章《大学生的健康人格与塑造》；对应《心理第四版课本》第4章","text":"第4章  大学生的健康人格与塑造\n一、人格的内涵和结构\n● 概念：一个人整个的精神面貌，即具有一定倾向性的、稳定的心理特征的总和。\n● 特征：生物性与社会性、独特性与共同性、稳定性与可塑性、整体性（和谐统一，\n否则人格分裂）。\n● 结构：人格倾向性（人格心理结构中最活跃的因素）、人格心理特征、自我调节系\n统。\n二、气质类型（希波克拉底体液学说）\n● 多血质：活泼好动、反应迅速、喜欢交际。\n● 胆汁质：直率热情、精力旺盛、易冲动。\n● 黏液质：安静稳重、反应缓慢、不善社交。\n● 抑郁质：善于观察、耐心细致、多愁善感、缺乏自信。\n另有巴甫洛夫高级神经活动类型学说。\n三、人格形成的影响因素\n● 生物遗传因素：影响气质类型、智力水平等与生物因素相关较大的特征。\n● 社会环境因素：家庭环境（教养方式：权威式、民主式、放纵式；家庭结构；出生\n次序）、学校教育（集体氛围、教师个性态度、同伴关系）、社会文化（民族文化、\n社会风气、大众传媒）。\n● 自我教育因素：个体主观上想成为什么样的人。\n四、人格发展理论\n弗洛伊德性心理发展理论、埃里克森心理社会发展理论、皮亚杰认知发展阶段理论。\n五、大学生人格发展特点与偏差调适\n● 发展特点：自我意识日趋成熟、情绪体验较为丰富、人际关系多元发展。\n● 常见偏差及调适：害羞、怯懦、自卑、狭隘、拖拉、自我中心；分别通过增强自\n信、调整心态、有意识锻炼、正确评价自己、树立正确人生观价值观等来调适。\n六、人格障碍（常见不良人格倾向）\n偏执型、分裂型、强迫型、冲动型、表演型、焦虑型、依赖型、反社会型人格倾向。\n七、健康人格的塑造\n● 塑造内容：积极的生活态度、良好的社会适应、和谐的人际关系、良好的情绪调\n控、高雅的审美情趣、远大的奋斗目标、强烈的社会责任。\n● 培养途径：丰富知识、培养习惯、体育锻炼、融入集体、社会实践。"},"C5":{"id":"C5","kind":"chapter","chapter_no":5,"title":"第5章 大学生的情绪及管理","source":"《心理重点梳理》第5章《大学生的情绪及管理》；对应《心理第四版课本》第5章","text":"第5章  大学生的情绪及管理\n一、情绪概述\n● 定义：人对客观事物是否符合自身需要而产生的态度体验。\n● 构成要素：认知层面上的主观体验、生理层面上的生理唤醒、表达层面上的外部行\n为；三者评定情绪时缺一不可，只有三者同时活动、相互配合才构成完整情绪过程。\n二、情绪的分类\n按性质：基本情绪和复合情绪；按倾向：积极情绪和消极情绪；按情绪状态：心境、\n激情、应激（强烈、爆发、短时）。\n三、情绪的功能\n适应功能、动机功能、组织功能、信息传递功能。\n四、大学生情绪的特点\n稳定性与波动性并存、冲动性与理智性并存、丰富性与压抑性并存、独特性与普遍性\n并存、外显性与内隐性并存。\n五、常见情绪困扰及调适\n焦虑、抑郁、恐惧、愤怒、嫉妒、冷漠。调适思路：焦虑——接受、行动、合理宣\n泄、放松训练；抑郁——面对现实、矫正不合理信念、寻求帮助；恐惧——直面、改\n变认知、提升能力；愤怒——延后、改变认知、幽默；嫉妒——自知、化敌为友、充\n实；冷漠——改变认知、明确目标责任、积极参与。\n六、情绪管理\n● 概念：个体对情绪发生、体验与表达施加影响的过程和能力体现，包括对自己情\n绪、他人情绪的认识和调节，以及合理处理自己与他人、自己与他物情绪表达的能\n力。\n● 对象与操作：对象：自己、他人、自己与他人、自己与他物的情绪；操作：识别、\n理解、调控；结果：主观体验、生理唤醒、外部行为。\n● 目标：初级目标：调整情绪状态、和谐相处；终极目标：寻找内心快乐源泉，不受\n外物影响，自在、快乐、平静。\n● 原则：主体接纳性原则、能量转化性原则、个体差异性原则。\n● 策略：情绪觉察策略；情绪调控策略（认知重评、转移调节、放松训练、互动促\n进）；积极情绪训练策略（正念训练、情绪聚焦、积极情绪档案袋、幸福课记录美\n好）。\n● 情绪智力：沙洛维—梅耶：觉察评价表达、促进思维、情绪领悟、情绪调控能力；\n戈尔曼：自我调节、自我激励、移情、社会技能。人成功的关键是情商。积极率宜保\n持在 3:1～11:1 之间。"},"C6":{"id":"C6","kind":"chapter","chapter_no":6,"title":"第6章 大学生的学习心理与创新","source":"《心理重点梳理》第6章《大学生的学习心理与创新》；对应《心理第四版课本》第6章","text":"第6章  大学生的学习心理与创新\n一、大学阶段学习的特点\n● 内容特点：知识的专业性、专业性与基础性、专业性与综合性，并注意拓展学习内\n容。\n● 行为特点：自主性、探索性、实践性、自觉性、专业性与多元性。\n二、影响学习活动的要素\n学习动机等是影响学习活动的重要要素。\n三、常见学习心理问题及调适\n学习动力缺乏、学习动机过强、学习焦虑过度、注意力涣散、学习压力过大、考试焦\n虑；各有表现、原因与调适方法。\n● 四象限时间管理：第一象限：重要又紧急——立即行动；第二象限：重要不紧急\n——分解任务、制定计划、按部就班；第三象限：紧急不重要——尽量不做、安排他\n人；第四象限：不重要不紧急——不做。\n● 耶克斯—多德森定律：动机强度与学习效率之间呈倒 U 形关系，中等强度动机效\n率最佳。\n四、创造力与创新思维的培养\n通过专业学习、实践训练与思维训练，培养创造力与创新思维。"},"C7":{"id":"C7","kind":"chapter","chapter_no":7,"title":"第7章 大学生的恋爱心理","source":"《心理重点梳理》第7章《大学生的恋爱心理》；对应《心理第四版课本》第7章","text":"第7章  大学生的恋爱心理\n一、爱情的内涵与心理实质\n● 广义：存在于各种亲近关系中的爱，反映人际关系的接近、悦纳、共存需要，包括\n深刻的同情、亲密感情，也包括亲情、友情乃至对物品的喜爱。\n● 狭义：心理成熟到一定程度的异性个体之间强烈的人际吸引。\n● 心理实质：生物属性（人对异性的欲望和需求，生理基础、自然前提）；精神属性\n（双方精神上的融合和爱慕，发展、升华的内部动力）；社会属性（个人爱情状况与\n社会因素之间相互影响）。\n二、爱情的心理效应\n首因效应、近因效应、罗密欧与朱丽叶效应、鸡尾酒会效应、马赫带效应、吊桥效\n应、契可尼效应。\n三、大学生恋爱的心理特点\n积极性、浪漫性、自主性、盲目性、冲动性、不成熟性。\n四、爱情的理论\n● 阶段理论：共存期、反依赖期、独立期、共生期。\n● 成分理论（斯滕伯格）：亲密、激情、承诺三种成分。七种爱情类型：喜欢式（仅\n亲密）、迷恋式（仅激情）、空洞式（仅承诺）、浪漫式（亲密＋激情）、伴侣式\n（亲密＋承诺）、愚蠢式（激情＋承诺）、完美式（三者兼具）。\n五、恋爱中的常见困扰\n选择困扰、单恋（羞怯型、执着型、幻想型）、三角恋爱的感情纠纷、失恋。爱情具\n有专一性与排他性。\n六、提升爱的能力\n鉴别爱的能力（鉴别需求与爱情、友情与爱情、虚荣与爱情、好感与爱情）、表达爱\n的能力、接受爱的能力、拒绝爱的能力、解决冲突的能力、面对失恋的能力（及时调\n节负面情绪，眼泪宣泄、运动缓解、倾诉、自我升华）。"},"C8":{"id":"C8","kind":"chapter","chapter_no":8,"title":"第8章 大学生网络心理","source":"《心理重点梳理》第8章《大学生网络心理》；对应《心理第四版课本》第8章","text":"第8章  大学生网络心理\n一、互联网的特点\n全球性与开放性、虚拟性与隐匿性、广容性与丰富性、平等性与去抑制性、个性化、\n自主性与从众性、开放性与隐蔽性、依赖性与排斥性、玩味性与真实性。\n二、互联网对大学生心理的双重影响\n● 积极影响：丰富校园精神生活，提高信息和知识获取便利度，拓宽交际范围，彰显\n个性，提供信息沟通交流的新方式和展示自我的新平台。\n● 消极影响：思维碎片化，现实交往能力下降，自我认知失衡和人格扭曲，导致网络\n依赖及成瘾发生。\n三、常见网络心理问题\n网络恐惧、网络孤独、网络迷失、网络成瘾。\n● 网络成瘾定义：过度地使用网络（与学习、工作无关）而导致明显的社会、心理、\n生理损害的一种上网行为。\n● 成瘾类型：网络游戏成瘾、网络交际成瘾、网络色情成瘾、网络信息收集成瘾、网\n络购物成瘾、网络制作成瘾。\n● 成因：生理学原因、心理原因、社会原因；网络导致成瘾的三个特点：匿名性、便\n利性、逃避现实性。\n四、健康网络心理与行为的培养\n培养正确的网络认知，培养成熟的心理品质和积极的自我认知，培养良好的沟通技巧\n和有效的压力管理能力；做好时间管理规划、明确生活重心，虚拟与现实结合、使虚\n拟帮助现实交往，劳逸结合、合理转移注意力，纠正不良习惯、循序渐进培养成熟意\n志力。"},"C9":{"id":"C9","kind":"chapter","chapter_no":9,"title":"第9章 大学生挫折心理","source":"《心理重点梳理》第9章《大学生挫折心理》；对应《心理第四版课本》第9章","text":"第9章  大学生挫折心理\n一、挫折概述\n● 定义：人在某种动机推动下，为实现目标而采取的行动遭遇到无法逾越的困难障碍\n时，所产生的一种紧张、消极的情绪反应和情绪体验。\n● 三要素：挫折情境、挫折认知、挫折反应。\n● 产生条件：有必要的需要、动机和目标；有满足动机、实现目标的实际行动且受\n阻；挫折是否被觉察及强弱，主要取决于当事人对情境及需要、动机、目标之间关系\n的感知。\n二、挫折产生的原因与类型\n● 客观外部因素：自然环境因素、社会环境因素（家庭、学校、社会）。\n● 主观内部因素：生理因素、心理因素（能力智力知识经验不足、抱负水平过高、动\n机冲突、不合理需要、认知模式、个性特征）。\n● 类型：按现实性：实质性挫折、想象性挫折；按准备情况：意料中挫折、突发性挫\n折；按程度：一般性、严重性；按内容：事业性、生活性；按持续时间：短暂性、持\n续性。\n● 大学生常见挫折：家庭挫折、恋爱挫折、人际交往挫折、学业挫折、就业挫折。\n三、心理挫折的效应\n● 负向效应：影响自我概念和自尊，影响实现目标的积极性，影响身心健康。\n● 正向效应：磨炼意志力和耐受能力，激发内驱力促使奋进努力。\n四、动机冲突的四种形式\n双趋冲突（两个同样吸引的目标不可兼得）、双避冲突（两件事都想躲避但只能避开\n一件）、趋避冲突（对同一目标趋近和逃避同在）、双重趋避冲突（两个目标各有所\n长、难以抉择）。\n五、心理防御机制\n● 消极反应：攻击、冷漠、焦虑、固执、退行、逃避、幻想、自杀。\n● 积极（成熟）防御：升华、合理化（酸葡萄心理、甜柠檬心理）、补偿、认同、潜\n抑、否定、反向形成。\n六、心理挫折的应对\n● 正确认识心理挫折：认识挫折的必然性和普遍性，认识挫折的两面性。\n● 应对策略：确立恰当的个人目标，善于总结积累经验，建立心理支持系统，主动寻\n求专业帮助；正确归因、合理宣泄、自我放松、丰富生活、认知修正、积极暗示、目\n标调整。\n● 提高挫折耐受能力：耐受能力包括挫折耐受能力和挫折排解能力；影响因素：生理\n因素、过去受挫经验、对挫折的知觉判断、个性心理品质；提升方法：接受锻炼磨炼\n意志，保持积极乐观心态，学会分析挫折，提高挫折预见性，注重个性品质的培养和\n优化。"},"C10":{"id":"C10","kind":"chapter","chapter_no":10,"title":"第10章 大学生常见异常心理与应对","source":"《心理重点梳理》第10章《大学生常见异常心理与应对》；对应《心理第四版课本》第10章","text":"第10章  大学生常见异常心理与应对\n一、正常心理与异常心理\n● 正常心理：能够遵循人的心理现象及其活动规律，保障个体顺利适应环境、正常进\n行人际交往、正常准确地反映和认识客观世界。\n● 异常心理：偏离正常人心理活动规律的心理现象及心理活动，又称心理障碍、变态\n心理、变态行为、精神障碍、病理心理。\n● 区分原则：主观世界与客观世界的统一性原则、心理活动的内在协调性原则、人格\n的相对稳定性原则。\n● 判断标准：经验标准、社会适应标准、症状与病因学标准、统计学标准。\n二、大学生常见的异常心理\n● 焦虑与恐惧相关障碍：广泛性焦虑障碍、惊恐障碍、社交焦虑障碍、特殊恐惧障\n碍、场所恐惧障碍。\n● 强迫障碍：强迫观念（明知没必要却无法摆脱，如强迫怀疑、强迫回忆）、强迫行\n为（重复刻板单调、明知不合理却无法终止的动作，如强迫检查）。\n● 抑郁障碍：核心症状：心境低落、兴趣减退、快感缺失；心理症状群：焦虑、认知\n症状、精神运动性迟缓或激越、自杀观念和行为；躯体症状群：睡眠障碍、精力减\n退、胃肠功能紊乱、慢性疼痛等。\n● 精神分裂症：感知觉障碍（幻觉突出）、思维障碍（妄想突出）、情感障碍、意识\n及行为障碍、自知力受损或丧失。\n● 睡眠—觉醒障碍：失眠障碍、嗜睡障碍、睡眠—觉醒节律障碍、睡行症、睡惊症、\n梦魇障碍。\n● 人格障碍：个体人格在内容、性质和整体上明显偏离正常，表现为根深蒂固、明显\n异常的个人生活风格和行为方式。\n三、识别与处置\n早发现、早治疗，尽早实施足量、足疗程的全病程治疗；药物治疗结合心理治疗（放\n松疗法、系统脱敏、冲击疗法、认知重建等）；对抑郁障碍等加强安全监护，严防自\n伤、自杀；及时寻求专业帮助，不乱贴标签，正确看待异常心理。"},"C11":{"id":"C11","kind":"chapter","chapter_no":11,"title":"第11章 大学生心理危机干预与生命教育","source":"《心理重点梳理》第11章《大学生心理危机干预与生命教育》；对应《心理第四版课本》第11章","text":"第11章  大学生心理危机干预与生命教育\n一、心理危机概述\n● 概念：当人们遭遇突然或重大的应激事件，运用个人常规处理问题的方法无法解\n决，而出现的解体和混乱的暂时心理失衡状态。\n● 特征：普遍性与特殊性、突发性与复杂性、无助性与动力性、危险性与机遇性。\n● 类型：发展性危机、境遇性危机、存在性危机。\n二、危机评估\n评估内容：认知状态、情绪状态、行为反应；评估严重程度（轻重）和紧急程度（缓\n急）；评估结论一般分为六个级别。\n三、心理危机干预\n● 概念：在混乱时期一种积极主动地影响心理社会运作的历程，以减缓破坏性压力事\n件带来的直接冲击，并协助受到危机影响的人们激活其明显与潜伏的心理能力及社会\n资源，适当地应对压力事件造成的结果。\n● 目标：最低目标：劝阻；中级目标：缓解危机者心理压力、防止过激行为，恢复以\n往社会适应能力；最高目标：发展，帮助来访者把危机转化为一次成长。\n● 干预方式：电话干预、网络干预、现场干预。\n● 预防途径：通过心理普查等渠道及时发现危机学生，建立心理危机的发现和报告制\n度，开展心理咨询及时解决心理问题。\n四、自杀心理与预防\n● 分类：自杀意念、自杀未遂、自杀死亡。\n● 相关因素：性别、遗传、神经生物学、社会学因素（年龄、职业与社会阶层、婚姻\n与家庭关系、地域、文化信仰）、疾病因素、心理动机。\n● 心理过程：自杀动机或自杀观念形成阶段、矛盾冲突阶段（发出求助信号）、自杀\n平静阶段。\n● 心理动机：摆脱痛苦、逃避现实；为某种目的或信仰牺牲自己；自我惩罚；追求完\n美；呼救求助。\n● 预防途径：开展全员心理健康教育、普及自杀预防知识，发现并关注高危人群，及\n时解决诱发自杀的心理问题，提高大学生的耐挫折能力。\n五、生命存在与生命价值\n生命层次：生物性生命、精神性生命、社会性生命。培养大学生正确的生命价值观和\n人生观；接纳自己的不完美，尝试一些改变，遵循幸福法则。"},"C12":{"id":"C12","kind":"chapter","chapter_no":12,"title":"第12章 大学生职业生涯规划与择业心理","source":"《心理重点梳理》第12章《大学生职业生涯规划与择业心理》；对应《心理第四版课本》第12章","text":"第12章  大学生职业生涯规划与择业心理\n本章概述\n本章课本未作重点标注。主要涉及职业生涯规划概述、职业生涯规划理论、规划与择\n业中的常见心理困扰，以及生涯规划素养和健康择业心理的培养。"},"X1":{"id":"X1","kind":"supplement","chapter_no":1,"title":"补充：心理学概述与心理的实质","source":"普通心理学基础补充（《心理重点梳理》未单列，可结合课本第一章）","text":"心理学是研究心理现象及其发生、发展规律的科学。心理现象包括心理过程和个性心理：心理过程包括认知过程（感觉、知觉、记忆、思维、想象）、情绪情感过程和意志过程；个性心理包括个性倾向性（需要、动机、兴趣、理想、信念、价值观）和个性心理特征（能力、气质、性格）。心理的实质是：脑是心理的器官，心理是脑对客观现实的主观、能动的反映；客观现实是心理的源泉，社会实践是心理发展的基础。人的心理活动具有周期节律性，工作效率会随昼夜节律发生变化。心理学的主要流派有构造主义、机能主义、行为主义、格式塔心理学、精神分析、人本主义和认知心理学。行为主义强调后天学习与刺激—反应；精神分析强调潜意识和童年经验；人本主义强调自我实现和潜能；认知心理学强调认知加工。心理学的任务主要是描述、解释、预测和控制心理与行为。行为主义心理学以操作性条件反射等实验研究行为；1879年冯特在莱比锡大学建立世界上第一个心理学实验室，标志科学心理学的诞生。素质是广义的，指个体在先天禀赋基础上，通过后天环境和教育影响形成的相对稳定的身心品质，心理素质是其中的重要组成部分。"},"X2":{"id":"X2","kind":"supplement","chapter_no":1,"title":"补充：注意、感知与记忆","source":"普通心理学基础补充（《心理重点梳理》未单列）","text":"注意是心理活动对一定对象的指向和集中。注意分为无意注意、有意注意和有意后注意；注意的品质包括广度、稳定性、分配和转移。上课讲小话、做小动作属于注意的分散（分心），不是注意的转移；注意的转移是根据新任务主动把注意从一个对象转到另一个对象。感觉是人脑对直接作用于感觉器官的客观事物个别属性的反映；知觉是对客观事物整体属性的反映。常见现象：暗适应（从明处到暗处感受性提高）、明适应、视觉后像、错觉（如杯弓蛇影）；知觉具有选择性、整体性、理解性和恒常性。记忆包括识记、保持、再认和回忆三个环节。按保持时间分为瞬时记忆（几秒）、短时记忆（1分钟以内）和长时记忆（1分钟以上）；按内容分为形象记忆、逻辑记忆、情绪记忆和动作记忆。遗忘进程先快后慢，正常遗忘一般先遗忘近事，再逐渐波及远事；脑部器质性疾病、情绪、注意、思维等会影响记忆的保持。把别人做过的事回忆成自己做过的事属于错构。"},"X3":{"id":"X3","kind":"supplement","chapter_no":1,"title":"补充：思维、想象与智力","source":"普通心理学基础补充（《心理重点梳理》未单列）","text":"思维是人脑对客观事物间接的、概括的反映，具有间接性和概括性。思维按凭借物分为动作思维、形象思维和抽象思维；按方向分为聚合思维和发散思维；按新颖性分为常规思维和创造性思维。影响问题解决的因素有知识经验、定势、功能固着、动机强度、情绪、原型启发等。想象是对头脑中已有表象进行加工改造形成新形象的过程；分为无意想象和有意想象，有意想象又分为再造想象和创造想象，幻想是想象的特殊形式。智力是各种一般能力的综合，包括观察力、记忆力、思维力、想象力和注意力，其中思维力是核心。智力理论有斯皮尔曼二因素论、卡特尔流体智力与晶体智力、加德纳多元智力、斯滕伯格三元智力等。智商（IQ）=心理年龄/实际年龄×100；智力发展有早晚差异和类型差异。创造力以流畅性、变通性、独特性为主要特征，可通过知识积累、发散思维训练和实践培养。"},"X4":{"id":"X4","kind":"supplement","chapter_no":1,"title":"补充：需要、动机与意志","source":"普通心理学基础补充（《心理重点梳理》未单列，可结合课本第一章、第六章）","text":"需要是有机体内部的一种不平衡状态，是情绪产生的基础，也是动机产生的基础。马斯洛需要层次理论将需要从低到高分为生理需要、安全需要、归属与爱的需要、尊重需要和自我实现需要。动机是引起、维持和推动个体活动指向一定目标的内在动力。动机强度与学习效率呈倒U形关系（耶克斯—多德森定律），中等强度动机效率最佳。动机冲突有双趋冲突、双避冲突、趋避冲突和双重趋避冲突。意志是有意识地确定目的、调节和支配行动、克服困难的心理过程，具有目的性、坚持性和随意性等特征。意志品质包括自觉性、果断性、自制性和坚韧性；相反的品质有盲从性/独断性、优柔寡断/草率、任性和怯懦、动摇和顽固。培养意志要树立明确目标、参加实践活动、克服困难、发挥榜样作用、加强自我锻炼。"},"X5":{"id":"X5","kind":"supplement","chapter_no":6,"title":"补充：学习理论与学习心理","source":"补充知识点；参考课本第六章《大学生的学习心理与创新》","text":"行为主义学习理论：桑代克通过猫走迷箱实验提出试误说，学习是尝试—错误的过程，服从准备律、练习律和效果律；巴甫洛夫通过狗的条件反射实验提出经典条件反射；斯金纳提出操作性条件反射，强调强化、惩罚和消退；班杜拉提出社会学习理论，强调观察学习和替代强化。认知学习理论：格式塔学派苛勒的顿悟说（黑猩猩问题解决）；布鲁纳的认知结构学习和发现学习；奥苏贝尔的有意义接受学习；建构主义强调学习者的主动建构。学习动机分为内部动机和外部动机、近景动机和远景动机；非智力因素（兴趣、动机、情绪、态度、意志、个性等）对学习起动力、强化和调节作用。常见学习心理问题有学习动力不足、学习动机过强、学习焦虑、注意力分散、考试焦虑；耶克斯—多德森定律表明中等强度动机学习效率最佳。"},"X6":{"id":"X6","kind":"supplement","chapter_no":4,"title":"补充：人格、气质、性格与人格理论","source":"补充知识点；参考课本第四章《大学生的健康人格与塑造》","text":"人格是个体在思想、情感和行为上区别于他人的稳定而统一的心理品质，具有独特性、稳定性、整体性和社会性/功能性。弗洛伊德人格结构理论：本我遵循快乐原则，自我遵循现实原则，超我遵循道德原则；弗洛伊德冰山理论把人的意识分为意识、前意识和潜意识；人格发展经历口唇期、肛门期、性器期、潜伏期和生殖期。埃里克森提出心理社会发展八阶段：信任对不信任、自主对羞怯、主动对内疚、勤奋对自卑、同一性对角色混乱、亲密对孤独、繁殖对停滞、自我整合对绝望。人格特质理论有奥尔波特、卡特尔、艾森克和大五人格理论。气质是心理活动的动力特征，包括强度、速度、稳定性、灵活性和指向性；类型有胆汁质、多血质、黏液质、抑郁质，对应巴甫洛夫高级神经活动类型（兴奋型、活泼型、安静型、抑制型）。气质无好坏之分，不能决定社会价值；性格是个体对现实的稳定态度和习惯化了的行为方式，可塑性比气质大；人格受遗传、家庭、学校、社会文化和自我教育影响。A型性格表现为快节奏、好胜心强、过高的抱负、易紧张；B型性格相对从容、随和。"},"X7":{"id":"X7","kind":"supplement","chapter_no":10,"title":"补充：心理咨询与心理治疗","source":"补充知识点；参考课本第十章、第十一章","text":"心理咨询是咨询师运用心理学理论和方法，帮助来访者解决心理问题、促进人格成长的过程。原则包括保密原则、自愿原则、尊重与共情（同感）、积极关注、助人自助、价值中立等；形式按途径分为门诊、电话、信函、现场、新闻媒介（专栏）和网络咨询，按人数分为个别咨询和团体咨询。心理治疗的主要流派：精神分析疗法（自由联想、释梦、阻抗、移情，强调潜意识和童年创伤）；行为疗法（系统脱敏、放松训练、暴露/冲击、强化、代币法）；认知疗法（合理情绪ABC理论、认知重建）；人本主义/来访者中心疗法（罗杰斯：真诚一致、无条件积极关注、共情）。心理咨询的对象是有心理困扰的正常人，不是只有“心理变态”的人；保密是重要原则，但涉及自伤、伤人等危险情况时需依法突破保密。"},"X8":{"id":"X8","kind":"supplement","chapter_no":7,"title":"补充：性心理与性健康","source":"补充知识点；参考课本第七章《大学生的恋爱心理》","text":"性心理是人在性生理成熟基础上产生的对性、性别、性角色、性行为等方面的心理反应。大学生性心理发展一般经历异性疏远期、异性接近期、异性恋爱期和异性磨合期等阶段。性幻想、性梦、手淫（自慰）是青春期常见的正常生理心理现象，适度并无害处；性冲动需要合理疏导，大学生应培养健康的性观念、性道德和性责任感。同性恋已被现代医学和心理学去病化，应尊重性少数群体，不歧视、不贴标签。性保护不仅是女生的事，男生同样需要。暴露癖、恋物癖、窥淫癖、异装癖等性偏好障碍属于需要专业帮助的心理问题；性骚扰、性侵犯是违法行为，应明确拒绝并寻求帮助。"},"X9":{"id":"X9","kind":"supplement","chapter_no":10,"title":"补充：睡眠、物质使用与成瘾","source":"补充知识点；参考课本第十章《大学生常见异常心理与应对》","text":"睡眠节律受人体生物钟调节，规律作息、睡前避免剧烈运动、咖啡因和长时间使用电子屏幕有利于睡眠。失眠的常见诱因包括生活应激（如考试、失恋）、不良睡眠习惯、错误认知和情绪困扰；偶尔失眠不等于失眠症，长期失眠应寻求专业帮助。酒精主要在肝脏代谢；过量饮酒会损害肝脏、神经系统和判断力。阿片类物质包括海洛因、吗啡、美沙酮等，苯丙胺（冰毒）不属于阿片类；药物滥用会导致耐受、依赖和成瘾。网络成瘾是过度使用网络（与学习、工作无关）而导致明显社会、心理、生理损害的行为，类型包括网络游戏、网络交际、网络色情、网络信息收集、网络购物等；干预需要认知调整、时间管理、行为替代、家庭学校支持和专业治疗。"},"X10":{"id":"X10","kind":"supplement","chapter_no":12,"title":"补充：职业生涯规划与择业心理","source":"补充知识点；参考课本第十二章《大学生职业生涯规划与择业心理》","text":"职业生涯规划是个体在认识自我、了解职业环境的基础上，确定职业目标、制定行动方案并不断调整的过程，包括自我探索、环境分析、目标确定、方案实施和反馈调整。舒伯将职业生涯发展分为成长、探索、建立、维持和衰退五个阶段。霍兰德职业兴趣理论将职业兴趣分为现实型（R）、研究型（I）、艺术型（A）、社会型（S）、企业型（E）和传统型（C）六种类型，职业选择应尽量实现个人兴趣与职业环境的匹配。大学生择业中常见的心理问题有自卑、自负、依赖、从众、功利、攀比、嫉妒、求稳、焦虑等；择业角色错位表现为自骄清高/优柔寡断、孤芳自赏/虚荣侥幸、求地位保稳定、互相攀比嫉妒等。麦克利兰提出胜任力冰山模型：水面上是知识、技能等显性素质，水面下是自我概念、特质、动机等隐性素质，求职中应关注隐性素质。求职面试应遵循积极主动、诚实、谦虚、自信、尊重、得体等原则，做好职业信息收集、自我表达和礼仪准备。"},"X11":{"id":"X11","kind":"supplement","chapter_no":1,"title":"补充：心理健康教育与心理素质","source":"补充知识点；参考课本第一章《大学生心理健康与自我发展》","text":"大学生心理健康教育的主要途径包括开设心理健康相关课程、开展心理咨询、组织心理健康教育活动、营造良好校园文化以及家庭、学校、社会协同。心理健康教育面向全体学生，以发展性、预防性为主，兼顾矫治性，目标是帮助学生认识自我、积极适应、开发潜能。心理素质是以先天禀赋为基础，在后天环境和教育影响下形成并发展的心理品质，是综合素质的重要组成部分。素质教育面向全体学生、促进学生全面发展，以培养创新精神和实践能力为重点；学生是学习的主体，不是被动接受知识的容器。5月25日是大学生心理健康日，“5.25”谐音“我爱我”，提醒大学生认识自我、接纳自我、关爱自我。"},"X12":{"id":"X12","kind":"supplement","chapter_no":3,"title":"补充：社会心理与从众、人际吸引","source":"补充知识点；参考课本第三章《大学生的人际交往与调适》","text":"从众是个体在群体压力下，在知觉、判断、行为等方面与多数人保持一致的现象；影响因素包括群体规模、群体一致性、权威性、个人特征和情境。服从是按他人命令行事，依从是表面上的顺从。社会认知偏差包括首因效应（第一印象）、近因效应、晕轮效应（一好百好）、刻板效应（对某一类人的固定印象）、投射效应（以己度人）和理想化偏见等。人际吸引的影响因素有接近性、相似性、互补性、外貌、能力、人格品质和自我表露等，其中价值观的相似性影响较大。人际关系具有社会性、主动性、情感性和互为主体性；冲突调适方式有和解、妥协、容忍和调解，双方各作让步通常称为妥协。利他主义是自愿帮助他人而不期望回报的行为。"},"X13":{"id":"X13","kind":"supplement","chapter_no":2,"title":"补充：发展心理与埃里克森、皮亚杰","source":"补充知识点；参考课本第二章、第四章","text":"埃里克森将心理社会发展分为八个阶段：婴儿期（信任对不信任）、儿童早期（自主对羞怯）、学前期（主动对内疚）、学龄期（勤奋对自卑）、青春期（同一性对角色混乱）、成年早期（亲密对孤独）、成年中期（繁殖对停滞）、成年晚期（自我整合对绝望）。成年早期需要获得的品质是爱与亲密，成年中期是关心/繁殖。皮亚杰将认知发展分为感知运动阶段、前运算阶段、具体运算阶段和形式运算阶段。科尔伯格将道德发展分为前习俗水平、习俗水平和后习俗水平。青少年自我意识发展的特点包括成人感出现、独立性增强、评价能力提高、身体发育快等，其中身体发育快属于生理发育而非自我意识特点。"},"X14":{"id":"X14","kind":"supplement","chapter_no":1,"title":"补充：情绪ABC与合理情绪疗法","source":"补充知识点；参考课本第一章、第五章","text":"合理情绪疗法（ABC理论）由美国心理学家埃利斯提出。ABC理论中，A是诱发事件，B是个体对事件的信念、看法或解释，C是情绪和行为结果；合理情绪疗法认为，不是A直接引起C，而是B引起C。不合理信念的三个主要特征是绝对化要求（如“必须成功”）、过分概括化（如“一次失败就全盘否定自己”）和糟糕至极（如“失败就一切都完了”）。通过改变不合理信念，可以改善情绪和行为。"},"X15":{"id":"X15","kind":"supplement","chapter_no":7,"title":"补充：爱情理论与依恋","source":"补充知识点；参考课本第七章《大学生的恋爱心理》","text":"斯滕伯格爱情三元理论认为爱情由亲密、激情、承诺三种成分构成：只有承诺是空洞式爱情，只有亲密是喜欢式爱情，只有激情是迷恋式爱情，亲密+激情是浪漫式爱情，亲密+承诺是伴侣式爱情，激情+承诺是愚蠢式爱情，三者兼具是完美式爱情。弗洛姆《爱的艺术》认为成熟的爱需要关心、责任、尊重和了解，爱是一种需要学习的能力；他还强调爱是给予，成熟的爱包括给予、关心、责任、尊重和了解，单纯的激情并不等于成熟的爱。莫斯汀的爱情阶段理论把亲密关系发展分为刺激、价值、角色三阶段。Lee提出六种爱情风格：浪漫式、游戏式、友谊式、现实式、占有式和利他式；游戏式爱情重视过程、不投入真实情感、常更换对象。成人依恋风格通常分为安全型、焦虑型（矛盾型）和回避型；安全型能信任亲密关系，焦虑型担心被抛弃，回避型拒绝承认依恋需要、更重视独立。"},"X16":{"id":"X16","kind":"supplement","chapter_no":9,"title":"补充：压力与应对","source":"补充知识点；参考课本第九章《大学生挫折心理》","text":"压力是个体在面对压力源时产生的一种身心紧张状态。压力源可分为躯体性、心理性、社会性和文化性压力源，也可分为内部压力源和外部压力源。压力反应包括生理反应、心理反应和行为反应；适度的压力有助于提高效率，过度或长期压力会损害身心健康。压力管理策略包括问题解决、认知调整、情绪调节、社会支持、放松训练、时间管理和生活方式调整等；错误方法包括逃避、过度饮酒、暴饮暴食、长期压抑等。"}}}</script>
+<script>
+(function () {
+  'use strict';
+
+  const DATA = JSON.parse(document.getElementById('quizData').textContent);
+  const QUESTIONS = DATA.questions;
+  const LIBRARY = DATA.library;
+  const META = DATA.meta;
+  const BY_ID = new Map(QUESTIONS.map(function (q) { return [q.id, q]; }));
+  const TYPE_LABEL = { single: '单选', multi: '多选', tf: '判断', fill: '填空' };
+  const LETTERS = ['A', 'B', 'C', 'D'];
+  const PROGRESS_KEY = 'mh_quiz_v2_progress';
+  const WRONG_KEY = 'mh_quiz_v2_wrong';
+  const state = { order: [], answers: [], idx: 0, finished: false, filter: 'unbrushed', selected: [] };
+  let wrongBook = {};
+  let storageOK = true;
+  const $ = function (id) { return document.getElementById(id); };
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function showStorageWarning() {
+    const w = $('storageWarn');
+    if (w) w.classList.remove('hidden');
+    const h = $('saveHint');
+    if (h) {
+      h.textContent = '⚠️ 无法保存';
+      h.classList.add('bad');
+    }
+  }
+
+  function setStorage(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch (e) {
+      storageOK = false;
+      showStorageWarning();
+      return false;
+    }
+  }
+
+  function getStorage(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch (e) {
+      storageOK = false;
+      showStorageWarning();
+      return null;
+    }
+  }
+
+  function saveProgress() {
+    if (!state.order.length) return;
+    setStorage(PROGRESS_KEY, {
+      version: 2,
+      order: state.order,
+      answers: state.answers,
+      idx: state.idx,
+      finished: state.finished,
+      filter: state.filter
+    });
+  }
+
+  function saveWrong() {
+    setStorage(WRONG_KEY, wrongBook);
+  }
+
+  function validAnswer(q, a) {
+    if (a === null || a === undefined) return true;
+    if (q.type === 'single' || q.type === 'tf') {
+      return Number.isInteger(a) && a >= 0 && a < q.options.length;
+    }
+    if (q.type === 'multi') {
+      return Array.isArray(a) && a.length > 0 && a.every(function (i) {
+        return Number.isInteger(i) && i >= 0 && i < q.options.length;
+      });
+    }
+    if (q.type === 'fill') {
+      return Array.isArray(a) && a.length === q.blanks && a.every(function (x) {
+        return typeof x === 'string';
+      });
+    }
+    return false;
+  }
+
+  function normalizeAnswer(q, a) {
+    if (a === null || a === undefined) return null;
+    if (q.type === 'multi') return Array.from(new Set(a)).sort(function (x, y) { return x - y; });
+    if (q.type === 'fill') return a.map(function (x) { return String(x); });
+    return a;
+  }
+
+  function loadProgress() {
+    try {
+      const raw = getStorage(PROGRESS_KEY);
+      if (!raw) return false;
+      const d = JSON.parse(raw);
+      if (!d || d.version !== 2 || !Array.isArray(d.order) || !Array.isArray(d.answers)) return false;
+      const pairs = [];
+      for (let i = 0; i < d.order.length; i++) {
+        const id = d.order[i];
+        if (BY_ID.has(id)) pairs.push({ id: id, answer: d.answers[i] });
+      }
+      if (!pairs.length) return false;
+      const order = pairs.map(function (p) { return p.id; });
+      const answers = pairs.map(function (p) {
+        const q = BY_ID.get(p.id);
+        return validAnswer(q, p.answer) ? normalizeAnswer(q, p.answer) : null;
+      });
+      let idx = Number.isInteger(d.idx) ? d.idx : 0;
+      if (idx < 0) idx = 0;
+      if (idx > order.length - 1) idx = order.length - 1;
+      state.order = order;
+      state.answers = answers;
+      state.idx = idx;
+      state.finished = d.finished === true;
+      state.filter = ['unbrushed', 'all', 'wrong'].indexOf(d.filter) >= 0 ? d.filter : 'unbrushed';
+      state.selected = [];
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function loadWrong() {
+    try {
+      const raw = getStorage(WRONG_KEY);
+      if (!raw) return;
+      const d = JSON.parse(raw);
+      if (!d || typeof d !== 'object' || Array.isArray(d)) return;
+      Object.keys(d).forEach(function (id) {
+        if (!BY_ID.has(id)) return;
+        const e = d[id];
+        if (!e || typeof e !== 'object') return;
+        wrongBook[id] = {
+          chosen: e.chosen === undefined ? null : e.chosen,
+          count: Number.isFinite(e.count) && e.count > 0 ? e.count : 1,
+          at: Number.isFinite(e.at) ? e.at : 0
+        };
+      });
+    } catch (e) {
+      // Ignore bad archives.
+    }
+  }
+
+  function allWrongIds() {
+    return QUESTIONS.filter(function (q) { return !!wrongBook[q.id]; }).map(function (q) { return q.id; });
+  }
+
+  function normFill(s) {
+    return String(s == null ? '' : s).trim().replace(/\s+/g, '')
+      .replace(/[，。、；：,.;:!?！？"'“”‘’（）()\[\]【】]/g, '').toLowerCase();
+  }
+
+  function isCorrect(q, a) {
+    if (a === null || a === undefined) return false;
+    if (q.type === 'single' || q.type === 'tf') return a === q.answer;
+    if (q.type === 'multi') {
+      if (!Array.isArray(a) || a.length !== q.answer.length) return false;
+      const x = a.slice().sort(function (p, r) { return p - r; });
+      const y = q.answer.slice().sort(function (p, r) { return p - r; });
+      return x.every(function (v, i) { return v === y[i]; });
+    }
+    if (q.type === 'fill') {
+      if (!Array.isArray(a) || a.length !== q.answers.length) return false;
+      return a.every(function (v, i) { return normFill(v) === normFill(q.answers[i]); });
+    }
+    return false;
+  }
+
+  function formatAnswer(q, a) {
+    if (a === null || a === undefined) return '未作答';
+    if (q.type === 'single' || q.type === 'tf') return LETTERS[a] + '. ' + q.options[a];
+    if (q.type === 'multi') {
+      return a.slice().sort(function (x, y) { return x - y; }).map(function (i) {
+        return LETTERS[i] + '. ' + q.options[i];
+      }).join('；');
+    }
+    if (q.type === 'fill') {
+      return a.map(function (x, i) { return '第' + (i + 1) + '空：' + (x || '（空）'); }).join('；');
+    }
+    return '';
+  }
+
+  function correctAnswer(q) {
+    if (q.type === 'single' || q.type === 'tf') return LETTERS[q.answer] + '. ' + q.options[q.answer];
+    if (q.type === 'multi') {
+      return q.answer.slice().sort(function (x, y) { return x - y; }).map(function (i) {
+        return LETTERS[i] + '. ' + q.options[i];
+      }).join('；');
+    }
+    if (q.type === 'fill') {
+      return q.answers.map(function (x, i) { return '第' + (i + 1) + '空：' + x; }).join('；');
+    }
+    return '';
+  }
+
+  function knowledgeHTML(q, open) {
+    const k = LIBRARY[q.kp_id];
+    const note = q.note ? '<div class="kp-note">' + esc(q.note) + '</div>' : '';
+    if (!k) return note;
+    return '<details class="kp-box"' + (open ? ' open' : '') + '>' +
+      '<summary>查看出处与完整知识点</summary>' +
+      '<div class="kp-content">' +
+      '<div class="src">出处：' + esc(k.source) + '</div>' +
+      '<div class="kp-title">' + esc(k.title) + '</div>' +
+      '<div class="kp-text">' + esc(k.text) + '</div>' +
+      '</div></details>' + note;
+  }
+
+  function feedbackHTML(q, a) {
+    if (a === null || a === undefined) return '';
+    const ok = isCorrect(q, a);
+    let html = '<div class="fb-title ' + (ok ? 'ok' : 'no') + '">' +
+      (ok ? '✓ 回答正确！' : '✗ 回答错误，正确答案是 ' + esc(correctAnswer(q))) + '</div>';
+    if (!ok) html += '<div class="ans-line">你的答案：' + esc(formatAnswer(q, a)) + '</div>';
+    html += knowledgeHTML(q, !ok);
+    return html;
+  }
+
+  function render() {
+    const total = state.order.length;
+    if (!total) return;
+    const qid = state.order[state.idx];
+    const q = BY_ID.get(qid);
+    if (!q) return;
+    const chosen = state.answers[state.idx];
+    const answered = chosen !== null && chosen !== undefined;
+    const label = state.filter === 'unbrushed' ? '未刷' : state.filter === 'all' ? '全部' : '错题';
+    $('progress').textContent = label + ' ' + (state.idx + 1) + ' / ' + total;
+
+    let correctCount = 0;
+    state.answers.forEach(function (a, i) {
+      if (a === null || a === undefined) return;
+      const qq = BY_ID.get(state.order[i]);
+      if (qq && isCorrect(qq, a)) correctCount++;
+    });
+    $('score').textContent = '✓ ' + correctCount;
+
+    const wrongCount = Object.keys(wrongBook).length;
+    $('wrongCount').textContent = wrongCount;
+
+    const range = $('rangeSelect');
+    range.value = state.filter;
+    for (let i = 0; i < range.options.length; i++) {
+      const o = range.options[i];
+      if (o.value === 'unbrushed') o.textContent = '未刷（' + META.unbrushed + '）';
+      else if (o.value === 'all') o.textContent = '全部（' + META.total + '）';
+      else if (o.value === 'wrong') o.textContent = '错题（' + wrongCount + '）';
+    }
+
+    $('barFill').style.width = Math.round(((state.idx + (answered ? 1 : 0)) / total) * 100) + '%';
+
+    const k = LIBRARY[q.kp_id];
+    const badges = [];
+    badges.push('<span class="badge type">' + (TYPE_LABEL[q.type] || '') + '</span>');
+    badges.push('<span class="badge">原题 ' + q.num + '</span>');
+    badges.push('<span class="badge' + (q.origin === '第三轮' ? ' third' : '') + '">' + esc(q.origin) + '</span>');
+    if (q.done) badges.push('<span class="badge done">★已刷</span>');
+    if (k && k.kind === 'supplement') badges.push('<span class="badge supp">补充知识点</span>');
+    $('qmeta').innerHTML = badges.join('');
+
+    const qtext = $('qtext');
+    const options = $('options');
+    const fillArea = $('fillArea');
+    const submit = $('submitBtn');
+    const feedback = $('feedback');
+
+    qtext.style.display = '';
+    options.style.display = '';
+    fillArea.classList.add('hidden');
+    options.innerHTML = '';
+    fillArea.innerHTML = '';
+    submit.classList.add('hidden');
+    submit.disabled = false;
+
+    if (q.type === 'fill') {
+      qtext.style.display = 'none';
+      options.style.display = 'none';
+      fillArea.classList.remove('hidden');
+      const parts = q.q.split(/＿+/);
+      let html = '';
+      for (let i = 0; i < parts.length; i++) {
+        html += esc(parts[i]);
+        if (i < q.blanks) {
+          const val = answered && Array.isArray(chosen) ? (chosen[i] || '') : '';
+          const answerText = q.answers[i] || '';
+          const width = Math.min(210, Math.max(72, Math.max(answerText.length, 4) * 15 + 24));
+          html += '<input class="fill-input" data-index="' + i + '" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="第' + (i + 1) + '空" value="' + esc(val) + '" style="width:' + width + 'px"' + (answered ? ' disabled' : '') + '>';
+        }
+      }
+      fillArea.innerHTML = html;
+      if (!answered) submit.classList.remove('hidden');
+    } else {
+      qtext.textContent = q.q;
+      const multi = q.type === 'multi';
+      const selected = multi && !answered ? state.selected : [];
+      let html = '';
+      q.options.forEach(function (opt, i) {
+        let cls = 'opt';
+        if (answered) {
+          if (q.type === 'multi') {
+            if (q.answer.indexOf(i) >= 0) cls += ' correct';
+            else if (chosen.indexOf(i) >= 0) cls += ' wrong';
+            else cls += ' dim';
+          } else {
+            if (i === q.answer) cls += ' correct';
+            else if (i === chosen) cls += ' wrong';
+            else cls += ' dim';
+          }
+        } else if (multi && selected.indexOf(i) >= 0) {
+          cls += ' selected';
+        }
+        html += '<button type="button" class="' + cls + '" data-index="' + i + '"' +
+          (answered ? ' disabled' : '') +
+          ' aria-pressed="' + (multi && selected.indexOf(i) >= 0 ? 'true' : 'false') + '">' +
+          '<span class="letter">' + LETTERS[i] + '</span>' +
+          '<span class="opt-text">' + esc(opt) + '</span></button>';
+      });
+      options.innerHTML = html;
+      if (multi && !answered) submit.classList.remove('hidden');
+    }
+
+    feedback.className = 'feedback';
+    feedback.innerHTML = '';
+    if (answered) {
+      feedback.classList.add(isCorrect(q, chosen) ? 'ok' : 'no');
+      feedback.innerHTML = feedbackHTML(q, chosen);
+    }
+
+    $('prevBtn').disabled = state.idx === 0;
+    $('nextBtn').textContent = state.idx === total - 1 ? '查看结果' : '下一题';
+  }
+
+  function startIds(ids, filter) {
+    state.order = ids.slice();
+    state.answers = new Array(ids.length).fill(null);
+    state.idx = 0;
+    state.finished = false;
+    state.filter = filter;
+    state.selected = [];
+    $('resultOverlay').classList.add('hidden');
+    $('wrongOverlay').classList.add('hidden');
+    saveProgress();
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function startFilter(filter) {
+    if (filter === 'wrong') {
+      const ids = allWrongIds();
+      if (!ids.length) {
+        alert('还没有错题。');
+        $('rangeSelect').value = state.filter;
+        return;
+      }
+      startIds(ids, 'wrong');
+      return;
+    }
+    if (filter === 'unbrushed') {
+      startIds(QUESTIONS.filter(function (q) { return !q.done; }).map(function (q) { return q.id; }), 'unbrushed');
+      return;
+    }
+    startIds(QUESTIONS.map(function (q) { return q.id; }), 'all');
+  }
+
+  function afterAnswer() {
+    const q = BY_ID.get(state.order[state.idx]);
+    const a = state.answers[state.idx];
+    if (q && !isCorrect(q, a)) {
+      const old = wrongBook[q.id];
+      wrongBook[q.id] = {
+        chosen: Array.isArray(a) ? a.slice() : a,
+        count: old ? old.count + 1 : 1,
+        at: Date.now()
+      };
+      saveWrong();
+    }
+    saveProgress();
+    render();
+  }
+
+  function go(delta) {
+    const total = state.order.length;
+    if (delta > 0 && state.idx === total - 1) {
+      showResult();
+      return;
+    }
+    const n = state.idx + delta;
+    if (n < 0 || n >= total) return;
+    state.idx = n;
+    state.selected = [];
+    saveProgress();
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function showResult() {
+    state.finished = true;
+    saveProgress();
+    const total = state.order.length;
+    let correct = 0;
+    state.answers.forEach(function (a, i) {
+      if (a === null || a === undefined) return;
+      const q = BY_ID.get(state.order[i]);
+      if (q && isCorrect(q, a)) correct++;
+    });
+    const wrong = total - correct;
+    const rate = total ? Math.round((correct / total) * 100) : 0;
+    $('rCorrect').textContent = correct;
+    $('rTotal').textContent = '/ ' + total;
+    $('rRate').textContent = '正确率 ' + rate + '%';
+    $('rEmoji').textContent = rate >= 90 ? '🎉' : rate >= 70 ? '👍' : rate >= 50 ? '💪' : '📚';
+    $('rNote').textContent = wrong ? '未作答和答错的题都会计入本轮错题。' : '本轮全部答对！';
+    $('rWrongBtn').textContent = '只做本轮错题（' + wrong + '）';
+    $('rWrongBtn').disabled = wrong === 0;
+    $('rWrongBookBtn').textContent = '查看错题本（' + Object.keys(wrongBook).length + '）';
+    $('resultOverlay').classList.remove('hidden');
+    $('wrongOverlay').classList.add('hidden');
+  }
+
+  function startCurrentWrong() {
+    const ids = [];
+    for (let i = 0; i < state.order.length; i++) {
+      const q = BY_ID.get(state.order[i]);
+      const a = state.answers[i];
+      if (q && !(a !== null && a !== undefined && isCorrect(q, a))) ids.push(q.id);
+    }
+    if (!ids.length) return;
+    startIds(ids, 'wrong');
+  }
+
+  function showWrongBook() {
+    const entries = QUESTIONS.filter(function (q) { return !!wrongBook[q.id]; });
+    const n = entries.length;
+    $('wrongBookCount').textContent = '（' + n + '）';
+    $('wrongRedo').disabled = n === 0;
+    $('wrongClear').disabled = n === 0;
+    if (!n) {
+      $('wrongList').innerHTML = '<div class="wrong-empty">还没有错题。做错题后会自动记录在这里，并附上书本章节出处和完整知识点。</div>';
+    } else {
+      let html = '';
+      entries.forEach(function (q) {
+        const e = wrongBook[q.id];
+        const k = LIBRARY[q.kp_id];
+        html += '<details class="wrong-item"><summary>' +
+          '<div class="w-meta"><span class="badge type">' + (TYPE_LABEL[q.type] || '') + '</span> 原题 ' + q.num +
+          ' · ' + esc(q.origin) + (q.done ? ' · ★已刷' : '') +
+          (e.count > 1 ? ' · 错 ' + e.count + ' 次' : '') + '</div>' +
+          '<span class="w-q">' + esc(q.q) + '</span>' +
+          '<div class="w-src">出处：' + esc(k ? k.source : '') + '</div>' +
+          '<div class="w-more">点击展开答案与完整知识点 ›</div></summary>' +
+          '<div class="wrong-body">' +
+          '<div class="wrong-line"><b>你的答案：</b>' + esc(formatAnswer(q, e.chosen)) + '</div>' +
+          '<div class="wrong-line"><b>正确答案：</b>' + esc(correctAnswer(q)) + '</div>' +
+          (q.note ? '<div class="kp-note">' + esc(q.note) + '</div>' : '') +
+          knowledgeHTML(q, true) +
+          '</div></details>';
+      });
+      $('wrongList').innerHTML = html;
+    }
+    $('wrongOverlay').classList.remove('hidden');
+  }
+
+  function closeWrongBook() {
+    $('wrongOverlay').classList.add('hidden');
+  }
+
+  function wrongRedo() {
+    const ids = allWrongIds();
+    if (!ids.length) return;
+    startIds(ids, 'wrong');
+  }
+
+  function wrongClear() {
+    if (!allWrongIds().length) return;
+    if (!confirm('确定清空全部错题吗？此操作不可恢复。')) return;
+    wrongBook = {};
+    saveWrong();
+    showWrongBook();
+    render();
+  }
+
+  function resetRound() {
+    if (!state.order.length) {
+      startFilter('unbrushed');
+      return;
+    }
+    if (!confirm('重做会清空本轮进度，但错题本保留，确定吗？')) return;
+    startIds(state.order.slice(), state.filter);
+  }
+
+  function changeRange() {
+    const range = $('rangeSelect');
+    const val = range.value;
+    if (val === state.filter) return;
+    if (val === 'wrong' && !allWrongIds().length) {
+      alert('还没有错题。');
+      range.value = state.filter;
+      return;
+    }
+    if (!confirm('切换范围会重新开始本轮，错题本会保留，确定吗？')) {
+      range.value = state.filter;
+      return;
+    }
+    startFilter(val);
+  }
+
+  function submitAnswer() {
+    const q = BY_ID.get(state.order[state.idx]);
+    if (!q) return;
+    if (state.answers[state.idx] !== null && state.answers[state.idx] !== undefined) return;
+    if (q.type === 'multi') {
+      if (!state.selected.length) {
+        alert('请至少选择一项。');
+        return;
+      }
+      state.answers[state.idx] = state.selected.slice().sort(function (a, b) { return a - b; });
+    } else if (q.type === 'fill') {
+      const inputs = Array.from($('fillArea').querySelectorAll('.fill-input'));
+      state.answers[state.idx] = inputs.map(function (inp) { return inp.value; });
+    } else {
+      return;
+    }
+    state.selected = [];
+    afterAnswer();
+  }
+
+  function init() {
+    try {
+      localStorage.setItem('__mh_test__', '1');
+      localStorage.removeItem('__mh_test__');
+    } catch (e) {
+      storageOK = false;
+      showStorageWarning();
+    }
+
+    loadWrong();
+    if (!loadProgress()) {
+      state.order = QUESTIONS.filter(function (q) { return !q.done; }).map(function (q) { return q.id; });
+      state.answers = new Array(state.order.length).fill(null);
+      state.idx = 0;
+      state.finished = false;
+      state.filter = 'unbrushed';
+      state.selected = [];
+      saveProgress();
+    }
+    render();
+    if (state.finished) showResult();
+    else $('resultOverlay').classList.add('hidden');
+
+    $('prevBtn').addEventListener('click', function () { go(-1); });
+    $('nextBtn').addEventListener('click', function () { go(1); });
+    $('submitBtn').addEventListener('click', submitAnswer);
+    $('resetBtn').addEventListener('click', resetRound);
+    $('rangeSelect').addEventListener('change', changeRange);
+    $('wrongBtn').addEventListener('click', showWrongBook);
+    $('wrongClose').addEventListener('click', closeWrongBook);
+    $('wrongRedo').addEventListener('click', wrongRedo);
+    $('wrongClear').addEventListener('click', wrongClear);
+    $('rWrongBtn').addEventListener('click', function () { if (!$('rWrongBtn').disabled) startCurrentWrong(); });
+    $('rWrongBookBtn').addEventListener('click', showWrongBook);
+    $('rRestartBtn').addEventListener('click', function () {
+      startIds(state.order.slice(), state.filter);
+    });
+
+    $('options').addEventListener('click', function (e) {
+      const btn = e.target.closest ? e.target.closest('.opt') : null;
+      if (!btn || btn.disabled) return;
+      const i = Number(btn.dataset.index);
+      const q = BY_ID.get(state.order[state.idx]);
+      if (!q) return;
+      const a = state.answers[state.idx];
+      if (a !== null && a !== undefined) return;
+      if (q.type === 'multi') {
+        const p = state.selected.indexOf(i);
+        if (p >= 0) state.selected.splice(p, 1);
+        else state.selected.push(i);
+        state.selected.sort(function (x, y) { return x - y; });
+        render();
+      } else {
+        state.answers[state.idx] = i;
+        state.selected = [];
+        afterAnswer();
+      }
+    });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) saveProgress();
+    });
+    window.addEventListener('pagehide', saveProgress);
+    window.addEventListener('beforeunload', saveProgress);
+    window.addEventListener('blur', saveProgress);
+    document.addEventListener('freeze', saveProgress);
+  }
+
+  window.__mhQuiz = {
+    state: state,
+    questions: QUESTIONS,
+    library: LIBRARY,
+    byId: BY_ID,
+    startIds: startIds,
+    startFilter: startFilter,
+    showResult: showResult,
+    showWrongBook: showWrongBook,
+    gotoIndex: function (i) {
+      if (!state.order.length) return;
+      state.idx = Math.max(0, Math.min(i, state.order.length - 1));
+      state.selected = [];
+      saveProgress();
+      render();
+    },
+    wrongBook: function () { return wrongBook; }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
